@@ -1,0 +1,130 @@
+---
+title: 'Felting Needle: Convert Wool Into Felted Variants'
+description: 'A handheld tool with 128 durability that converts standard wool into one of seven textured felted variants used for beds, carpets, sofas, and fur armor.'
+keywords: ['meadow', 'felting needle', 'felted wool', 'rustic', 'linen', 'jacquard', 'plaid', 'chambray', 'tweed', 'warped', 'wool']
+---
+
+The Felting Needle is a handheld crafting tool that transforms standard Minecraft wool into Meadow's seven textured felted wool variants. Hold the needle in your main hand, place the wool you want to felt in your off-hand, and right-click to begin a short felting animation. Once the animation completes, the needle consumes one durability point, the wool is removed from your off-hand, and the felted result drops into your inventory. The needle has 128 uses before it breaks, and you can repair it at an anvil using iron ingots.
+
+## Crafting the Felting Needle
+
+You craft the Felting Needle at a crafting table from sticks and an iron ingot.
+
+```json felting_needle.json
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "Bi ",
+    "BB "
+  ],
+  "key": {
+    "i": { "item": "minecraft:iron_ingot" },
+    "B": { "item": "minecraft:stick" }
+  },
+  "result": { "id": "meadow:felting_needle", "count": 1 }
+}
+```
+
+## How to use
+
+<Steps>
+  <Step title="Hold the needle">
+    Put the Felting Needle in your main hand slot.
+  </Step>
+  <Step title="Hold the wool">
+    Place the wool you want to felt in your off-hand. The needle checks the off-hand for a valid felting recipe each time you right-click. If the wool has no felting recipe, the action fails silently.
+  </Step>
+  <Step title="Right-click to felt">
+    Hold right-click. A 120-tick (6-second) felting animation begins. Item particles burst out around you when the animation finishes successfully.
+  </Step>
+  <Step title="Collect the result">
+    The felted wool item is placed directly into your inventory. One durability point is removed from the needle. If you release right-click before the animation ends, the wool returns to your off-hand and no durability is spent.
+  </Step>
+</Steps>
+
+<Tip>
+  You can cancel a felting operation at any time by releasing right-click before the 6-second animation completes. Your wool and one full durability point are both preserved.
+</Tip>
+
+## Recipe type
+
+All felting conversions use the `meadow:felting` recipe type. Each recipe takes a single vanilla wool item and produces one felted wool:
+
+```json rustic_wool.json
+{
+  "type": "meadow:felting",
+  "ingredient": { "item": "minecraft:brown_wool" },
+  "result": { "id": "meadow:rustic_wool", "count": 1 }
+}
+```
+
+## The seven felted wool variants
+
+<CardGroup cols={2}>
+  <Card title="Rustic Wool" icon="sheep">
+    **Input:** Brown Wool  
+    Associated with the Highland Cow variant, which drops brown wool directly.
+  </Card>
+  <Card title="Linen" icon="sheep">
+    **Input:** Light Gray Wool  
+    A neutral linen-textured fabric suited for simple furnishings.
+  </Card>
+  <Card title="Jacquard Wool" icon="sheep">
+    **Input:** Gray Wool  
+    A patterned weave used for decorative sofas and beds.
+  </Card>
+  <Card title="Plaid Wool" icon="sheep">
+    **Input:** White Wool  
+    A classic plaid pattern for beds, carpets, and sofas.
+  </Card>
+  <Card title="Chambray Wool" icon="sheep">
+    **Input:** Blue Wool  
+    Associated with the Umbra Cow variant, which drops blue wool.
+  </Card>
+  <Card title="Tweed Wool" icon="sheep">
+    **Input:** Black Wool  
+    A dense dark weave used in fur armor and furniture.
+  </Card>
+  <Card title="Warped Wool" icon="sheep">
+    **Input:** Cyan Wool  
+    Associated with the Warped Cow variant, which drops cyan wool.
+  </Card>
+</CardGroup>
+
+## Connection to Wooly Cow variants
+
+Three of Meadow's special cattle breeds produce the exact wool colour you need for felting without having to dye anything:
+
+| Cow variant | Drops | Felts into |
+|-------------|-------|-----------|
+| Highland Cow | Brown Wool | Rustic Wool |
+| Umbra Cow | Blue Wool | Chambray Wool |
+| Warped Cow | Cyan Wool | Warped Wool |
+
+The other four variants (Linen, Jacquard, Plaid, Tweed) use common vanilla wool colours available from standard sheep.
+
+## What felted wool is used for
+
+Felted wool is an ingredient in a wide range of Meadow furniture and gear:
+
+<CardGroup cols={2}>
+  <Card title="Furniture" icon="sofa">
+    Every felted variant has a matching bed, carpet, and sofa. Pine sofas, for example, accept all seven felted wool types.
+  </Card>
+  <Card title="Fur armor" icon="shield">
+    Tweed Wool is the primary material for Meadow's fur helmet, chestplate, leggings, and boots, which provide cold-weather protection.
+  </Card>
+</CardGroup>
+
+## Durability and repair
+
+| Property | Value |
+|----------|-------|
+| Durability | 128 uses |
+| Repair material | Iron Ingot (at an anvil) |
+| Enchantable | Yes (Unbreaking, Mending apply) |
+| Use duration | 120 ticks (6 seconds) per felt |
+
+<Note>
+  One durability point is consumed per successful felt. Cancelling before the animation completes costs nothing. The needle breaks at 0 durability and is destroyed — keep a spare if you're doing a large batch.
+</Note>

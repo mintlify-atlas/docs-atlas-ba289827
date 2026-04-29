@@ -1,0 +1,163 @@
+---
+title: "Install Meadow on Fabric or NeoForge"
+description: "Install Meadow 1.4.8 on Minecraft 1.21.1 with Fabric or NeoForge. Covers prerequisites, download sources, optional companion mods, and troubleshooting."
+keywords: ["meadow", "install", "fabric", "neoforge", "minecraft mod", "setup"]
+---
+
+Installing Meadow takes only a few minutes. You need Minecraft 1.21.1 and either Fabric or NeoForge as your mod loader — Meadow supports both platforms and ships as a single download that works on either. The steps below walk you through the full installation, including optional companion mods that improve the in-game recipe browsing experience.
+
+## Prerequisites
+
+Before you install Meadow, make sure you have the following in place:
+
+<Tabs>
+  <Tab title="Fabric">
+    - **Minecraft** 1.21.1
+    - **Fabric Loader** 0.17.2 or later
+    - **Fabric API** 0.116.6+1.21.1 or later
+
+    <Note>
+      Fabric API is a separate download from the Fabric Loader. You need both. Download Fabric API from Modrinth or CurseForge and place it in your `mods/` folder alongside Meadow.
+    </Note>
+  </Tab>
+  <Tab title="NeoForge">
+    - **Minecraft** 1.21.1
+    - **NeoForge** 21.1.205 or later
+
+    <Note>
+      NeoForge bundles its own API layer — you do not need a separate API mod. Install the NeoForge loader first, then add Meadow to your `mods/` folder.
+    </Note>
+  </Tab>
+</Tabs>
+
+## Installation
+
+<Steps>
+  <Step title="Install your mod loader">
+    If you have not already done so, install your chosen mod loader for Minecraft 1.21.1.
+
+    <Tabs>
+      <Tab title="Fabric">
+        Download and run the Fabric Installer from the official Fabric website. Select Minecraft version **1.21.1** and loader version **0.17.2** (or later), then click **Install**.
+      </Tab>
+      <Tab title="NeoForge">
+        Download the NeoForge installer for **21.1.205** (or later) from the official NeoForge site. Run the installer and select your Minecraft 1.21.1 installation directory.
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Download Meadow">
+    Download the Meadow **1.4.8** JAR file for your platform from Modrinth or CurseForge. Both platforms host the same official release — choose whichever you prefer.
+
+    <Warning>
+      Download only from Modrinth or CurseForge. Third-party rehost sites frequently serve outdated or modified files. Always verify the mod version is **1.4.8** and the game version is **1.21.1** before downloading.
+    </Warning>
+
+    Make sure you download the correct variant for your loader:
+
+    - **Fabric** — look for a file labelled `meadow-fabric-1.4.8+...`
+    - **NeoForge** — look for a file labelled `meadow-neoforge-1.4.8+...`
+  </Step>
+
+  <Step title="Download Fabric API (Fabric only)">
+    If you are using Fabric, also download **Fabric API 0.116.6+1.21.1** (or later) from Modrinth or CurseForge. This is required — Meadow will not load without it.
+
+    <Tabs>
+      <Tab title="Fabric">
+        Download Fabric API and keep the JAR file ready for the next step. NeoForge users can skip this step entirely.
+      </Tab>
+      <Tab title="NeoForge">
+        No additional API download is needed. Proceed to the next step.
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Add files to your mods folder">
+    Locate your Minecraft `mods/` folder. The default paths are:
+
+    | Operating system | Path |
+    |---|---|
+    | Windows | `%APPDATA%\.minecraft\mods` |
+    | macOS | `~/Library/Application Support/minecraft/mods` |
+    | Linux | `~/.minecraft/mods` |
+
+    Copy the following files into the `mods/` folder:
+
+    <Tabs>
+      <Tab title="Fabric">
+        - `meadow-fabric-1.4.8+....jar`
+        - `fabric-api-0.116.6+1.21.1.jar` (or later)
+      </Tab>
+      <Tab title="NeoForge">
+        - `meadow-neoforge-1.4.8+....jar`
+      </Tab>
+    </Tabs>
+
+    <Tip>
+      If you use a launcher such as Prism Launcher, ATLauncher, or CurseForge App, you can drag JAR files directly into the instance's mod list rather than navigating to the folder manually.
+    </Tip>
+  </Step>
+
+  <Step title="Launch Minecraft">
+    Open your launcher, select the **Fabric 1.21.1** or **NeoForge 1.21.1** profile, and click **Play**. Minecraft will load Meadow automatically on startup.
+
+    Once the main menu appears, navigate to **Mods** (Fabric with ModMenu) or the built-in mod list (NeoForge) to confirm Meadow is listed and active.
+  </Step>
+</Steps>
+
+## Optional companion mods
+
+Meadow works with several popular utility mods that add recipe browsing and UI improvements. None of these are required, but they significantly improve the crafting experience.
+
+<CardGroup cols={2}>
+  <Card title="JEI — Just Enough Items" icon="magnifying-glass">
+    Version **19.22.0.315**. Adds an in-game recipe browser so you can look up every Meadow crafting recipe without leaving the game. Recommended for first-time players.
+  </Card>
+  <Card title="REI — Roughly Enough Items" icon="list">
+    Version **16.0.799**. An alternative recipe browser with a broader feature set. Compatible with Meadow on both Fabric and NeoForge.
+  </Card>
+  <Card title="ModMenu" icon="bars">
+    Version **11.0.3** (Fabric only). Adds a **Mods** button to the main menu and lets you view and configure installed mods without a separate launcher.
+  </Card>
+  <Card title="Cloth Config" icon="sliders">
+    Version **11.1.136** (Fabric). A configuration API required by some Fabric mods. Install if another mod you use lists Cloth Config as a dependency.
+  </Card>
+</CardGroup>
+
+<Note>
+  Install only JEI **or** REI — not both. They serve the same purpose and running both simultaneously can cause conflicts.
+</Note>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Minecraft crashes immediately on startup">
+    This is almost always a missing dependency. Check the crash log (found in `.minecraft/crash-reports/`) for the phrase `missing mod`. Common causes:
+
+    - **Fabric users**: Fabric API is missing from the `mods/` folder.
+    - **Wrong loader variant**: You downloaded the NeoForge JAR but are running Fabric, or vice versa.
+    - **Version mismatch**: Your Fabric Loader or NeoForge version does not match the required minimum.
+  </Accordion>
+
+  <Accordion title="Meadow does not appear in the mod list">
+    Confirm that the JAR file is in the correct `mods/` folder for your active profile. If you use a launcher, make sure you are launching the correct instance — it is easy to have multiple Minecraft installations pointing to different `mods/` folders.
+  </Accordion>
+
+  <Accordion title="Meadow biomes are not generating">
+    Biome generation applies only to **newly created worlds**. If you added Meadow to an existing world, biomes will generate only in chunks that have not yet been loaded. Travel to unexplored areas or create a fresh world to see Meadow terrain.
+
+    Use `/locate biome minecraft:meadow` in-game to find the nearest Meadow biome quickly.
+  </Accordion>
+
+  <Accordion title="Recipes are missing or not showing in JEI / REI">
+    Make sure your JEI or REI version matches the ones listed in the companion mods table above. Older versions sometimes fail to load Meadow's custom recipe types (Woodcutter, Cooking Cauldron, Cheese Form). Update to the listed version or later.
+  </Accordion>
+
+  <Accordion title="Crash when loading with Candlelight">
+    This was a known issue in earlier Meadow versions. Update to Meadow **1.4.8**, which includes a fix for the flammability registration conflict that caused crashes when Meadow and Candlelight were loaded together.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  If you encounter an issue not covered here, report it on the [Meadow GitHub repository](https://github.com/Let-s-Do-Collection/Meadow) with your crash log and a list of installed mods. You can also ask for help in the [Let's Do Discord](https://discord.gg/Jb2bgpYr).
+</Note>

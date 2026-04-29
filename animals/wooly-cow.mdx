@@ -1,0 +1,112 @@
+---
+title: 'Wooly Cow: Variants, Shearing & Milking'
+description: 'Meet the Wooly Cow — a shearable, milkable bovine with three distinct variants that each drop unique wool and produce different milk for cheese crafting.'
+keywords: ['wooly cow', 'highland cattle', 'umbra cow', 'warped cow', 'shearing', 'milking', 'wool', 'meadow mod']
+---
+
+The Wooly Cow is a custom bovine added by Meadow that combines shearing and milking into a single mob. It comes in three variants — Highland, Umbra, and Warped — each tied to different biomes, each dropping a unique wool type, and each filling your Wooden Bucket with its own milk. Breeding two Wooly Cows produces offspring that randomly inherits one parent's variant, letting you cultivate a herd of your preferred type over time.
+
+## Variants
+
+Each variant has a fixed numeric ID stored in the entity's NBT under the key `Variant`. When you use a spawn egg, the egg's embedded variant ID sets the appearance directly. Natural spawns select a variant based on the biome the cow appears in.
+
+| Variant | ID | Biome tag | Spawns in | Wool drop | Milk bucket |
+|---|---|---|---|---|---|
+| Highland | `0` | `meadow:is_meadow` | `minecraft:meadow` (hills & mountains) | `rustic_wool` | `wooden_milk_bucket` |
+| Umbra | `1` | `meadow:spawns_umbra_cow` | Biomes with Woodland Mansion structures | `chambray_wool` | `wooden_milk_bucket` |
+| Warped | `2` | `meadow:spawns_warped_cow` | `minecraft:warped_forest` | `warped_wool` | `wooden_warped_milk_bucket` |
+
+<Note>
+If a natural spawn occurs in a Nether biome that has no matching tag, the game falls back to the Warped variant. Outside any tagged biome, the game picks randomly from Highland and Umbra (Warped is excluded from that fallback).
+</Note>
+
+<CardGroup cols={3}>
+  <Card title="Highland" icon="cow">
+    Spawns in meadow biomes. Drops Rustic Wool and produces regular cow milk. The classic alpine herder's companion.
+  </Card>
+  <Card title="Umbra" icon="moon">
+    Spawns in biomes tagged `meadow:spawns_umbra_cow`. Drops Chambray Wool and produces regular cow milk.
+  </Card>
+  <Card title="Warped" icon="flame">
+    Spawns in the Warped Forest (`minecraft:warped_forest`). Drops Warped Wool and produces Warped Milk, used to make Warped Cheese with Fire Resistance.
+  </Card>
+</CardGroup>
+
+## Spawning
+
+Natural spawns read the biome at the cow's spawn position and select any variant whose biome tag matches. If multiple variants match, one is chosen at random. Herd members spawned together share the same variant through the `ShearableVarCowGroupData` group data object, so a single meadow spawner produces a visually consistent herd.
+
+Spawn eggs bypass biome logic entirely — the egg's variant ID (0, 1, or 2) is applied directly:
+
+- `highland_wooly_cow_spawn_egg` → Highland (ID 0)
+- `umbra_wooly_cow_spawn_egg` → Umbra (ID 1)
+- `warped_wooly_cow_spawn_egg` → Warped (ID 2)
+
+## Milking
+
+You can milk any adult Wooly Cow by right-clicking it with a **Wooden Bucket** in hand. The bucket is consumed and replaced with the variant's milk bucket. Baby cows cannot be milked.
+
+<Steps>
+  <Step title="Craft or obtain a Wooden Bucket">
+    The Wooden Bucket (`wooden_bucket`) stacks up to 16, making it easy to carry a full supply into the field.
+  </Step>
+  <Step title="Approach an adult Wooly Cow">
+    Baby cows are not milkable — wait for them to grow, or breed adults to get new calves started.
+  </Step>
+  <Step title="Right-click the cow">
+    You hear the vanilla cow milking sound. The Wooden Bucket in your hand is replaced with the variant's filled milk bucket (`wooden_milk_bucket` or `wooden_warped_milk_bucket`).
+  </Step>
+</Steps>
+
+<Tip>
+Milking does not put the cow on a cooldown. You can milk the same cow repeatedly in quick succession if you have enough Wooden Buckets.
+</Tip>
+
+## Shearing
+
+A Wooly Cow that has not yet been sheared can be shorn by right-clicking it with **Shears**. Shearing drops 1–3 items of the variant's wool type and marks the cow as sheared. Shears take 1 durability point per use.
+
+<Steps>
+  <Step title="Check shear readiness">
+    The cow must be alive, adult, and not already sheared. The `readyForShearing()` check enforces all three conditions.
+  </Step>
+  <Step title="Right-click with Shears">
+    The sheep-shear sound plays and 1–3 wool items scatter from the cow's position with small random velocity.
+  </Step>
+  <Step title="Wait for regrowth">
+    The cow is now marked as sheared. Feed it **wheat** to trigger the `ate()` callback, which clears the sheared flag and regrows the wool immediately. Babies also age up by 60 ticks when fed.
+  </Step>
+</Steps>
+
+<Note>
+The cow's neck and head animate while it eats grass (the `EatBlockGoal`). This is purely cosmetic and does not affect shear readiness or wool regrowth.
+</Note>
+
+## Breeding
+
+Feed two adult Wooly Cows wheat to put them in love mode. When the calf spawns, the game flips a coin:
+
+- 50 % chance the calf inherits the **calling parent's** variant.
+- 50 % chance the calf inherits the **other parent's** variant.
+
+This means crossing a Highland with an Umbra produces either variant with equal probability. There is no blending — the offspring is always one of the two parent variants.
+
+```
+Parent A (Highland) + Parent B (Umbra)
+  → 50% Highland calf
+  → 50% Umbra calf
+```
+
+<Tip>
+To stabilize a herd at a single variant, always breed two cows of the same type. The offspring is guaranteed to match because both parents share the same variant.
+</Tip>
+
+## Wool types
+
+| Wool item | Block ID | Notes |
+|---|---|---|
+| Rustic Wool | `meadow:rustic_wool` | Warm brown tone, used in rustic beds and carpets |
+| Chambray Wool | `meadow:chambray_wool` | Blue-grey tone, used in chambray beds and carpets |
+| Warped Wool | `meadow:warped_wool` | Nether-tinted, used in warped beds and carpets |
+
+All three wool types can be felted with the **Felting Needle** into decorative fabric for beds and sofas.

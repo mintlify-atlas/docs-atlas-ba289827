@@ -1,0 +1,136 @@
+---
+title: "Frequently Asked Questions About the Meadow Mod"
+description: "Answers to common Meadow questions: bugs fixed in recent versions, cheese crafting tips, biome finding, bug reporting, and how to contribute translations."
+keywords: ["meadow faq", "meadow bugs", "meadow help", "cheese crafting", "alpine biome", "bug report", "translations"]
+---
+
+Most issues you encounter with Meadow have already been addressed in recent updates. Before reporting a bug, check the version you are running — Meadow **1.4.8** is the current release and contains fixes for every known issue listed below. If you are still seeing a problem after updating, the GitHub issue tracker is the best place to report it.
+
+## Installation and loading
+
+<AccordionGroup>
+  <Accordion title="Meadow crashes during initialization with Candlelight installed">
+    This crash was caused by a thread-safety issue in flammability registration that only appeared when Candlelight was loaded alongside Meadow. It was fixed in version **1.4.1**. Update Meadow to 1.4.8 and the crash will not occur.
+  </Accordion>
+
+  <Accordion title="Items from Meadow are not compostable on NeoForge">
+    Composting registration was missing on the NeoForge platform in older builds. This was fixed in version **1.4.5**. Update to 1.4.8 and Meadow items will compost normally.
+  </Accordion>
+
+  <Accordion title="Meadow structures show 'unknown property' errors in logs">
+    Errors such as `meadow:bench - unknown property for...` appeared because older structure files referenced block state properties that had since changed. All Meadow structures were completely rebuilt in version **1.4.5** to use correct, current block state data. Update to 1.4.8 to eliminate these errors. If you are loading an existing world, structures already placed before the update will remain as-is; only newly generated structures use the rebuilt files.
+  </Accordion>
+</AccordionGroup>
+
+## Advancements and progression
+
+<AccordionGroup>
+  <Accordion title="The 'Find Meadow' advancement triggers immediately when I enter a new world">
+    This was a bug in the advancement predicate that caused the trigger condition to fire on world load rather than when you actually discovered the biome. It was fixed in version **1.4.3**. The same update also reduced the experience reward for this advancement from 50 XP to 10 XP. Update to 1.4.8 and the advancement will only trigger when you reach the Meadow biome for the first time.
+  </Accordion>
+</AccordionGroup>
+
+## Blocks and furniture
+
+<AccordionGroup>
+  <Accordion title="My Cooking Frame disappeared or lost its items when I broke it">
+    In older builds, breaking the Cooking Frame did not correctly drop its stored items. This was fixed in version **1.4.8** — the Cooking Frame now properly drops all stored items when broken. Note that as of 1.4.5 the Cooking Frame is a two-block-tall structure that always includes a Cooking Pot. If you placed a Cooking Frame before 1.4.5, you may need to replace it to get the updated block behaviour.
+  </Accordion>
+
+  <Accordion title="My Wardrobe lost stored armor when I broke the top half">
+    Two separate fixes shipped in **1.4.8**: the Wardrobe now correctly drops as an item when you break the upper half (previously it would not drop at all), and any armor stored inside the Wardrobe is no longer deleted when the top block is destroyed. Update to 1.4.8 and both behaviours are corrected.
+  </Accordion>
+
+  <Accordion title="The CheeseForm / Cheese Press does not change states">
+    The Cheese Form state machine was not updating correctly in some builds. This was fixed in version **1.4.5**. Update to 1.4.8 and the Cheese Form will cycle through its stages as expected.
+  </Accordion>
+
+  <Accordion title="Windows render incorrectly or structures spawn without windows">
+    Window rendering and connection logic was corrected in version **1.4.2**, which also fixed structures spawning with outdated block properties or missing windows entirely. Update to 1.4.8 to get both fixes.
+  </Accordion>
+</AccordionGroup>
+
+## Trees and natural resources
+
+<AccordionGroup>
+  <Accordion title="Alpine Birch drops Birch Logs instead of Alpine Birch Logs when chopped">
+    This was a loot table misconfiguration fixed in version **1.4.7**. After updating to 1.4.8, Alpine Birch trees correctly drop `meadow:alpine_birch_log`.
+  </Accordion>
+
+  <Accordion title="Pine leaves or Alpine Birch leaves break when pushed by a piston instead of being pushed">
+    Both leaf types were missing the correct tag that tells the game to treat them as pushable rather than breakable. This was corrected in version **1.3.26**. Update to 1.4.8 and pistons will push the leaves normally.
+  </Accordion>
+</AccordionGroup>
+
+## Items and armor
+
+<AccordionGroup>
+  <Accordion title="Fur armor can be stacked in inventory / has incorrect durability">
+    Fur armor items were missing proper item stack and durability configuration. Both issues were fixed in version **1.4.8**: Fur Armor can no longer be stacked and now has correct durability scaling across all pieces.
+  </Accordion>
+</AccordionGroup>
+
+## Cheese crafting
+
+<AccordionGroup>
+  <Accordion title="How do I start making cheese?">
+    Cheese crafting follows a three-step pipeline:
+
+    1. **Collect milk** — Use a bucket on a Wooly Cow or Water Buffalo.
+    2. **Press the cheese** — Place Rennet and milk in the **Cheese Form** (also called the Cheese Press) to produce a cheese wheel.
+    3. **Cook or serve** — Use the **Cooking Cauldron** to make cooked cheese dishes, or place a finished wheel in the **Fondue** to serve melted cheese.
+
+    Install JEI or REI to browse every recipe in each station. The Cheese Press, Cooking Cauldron, and Woodcutter each have a dedicated recipe category.
+  </Accordion>
+
+  <Accordion title="My Cooking Cauldron recipe is not producing the right item">
+    If you were cooking `roasted_buffalo_ham` or `buffalo_sausage_with_cheese` and always got `cooked_buffalo_meat` instead, that was a loot table bug fixed in version **1.3.24**. Update to 1.4.8 and the correct output items will be produced.
+  </Accordion>
+
+  <Accordion title="Rennet disappears after crafting instead of returning the container">
+    As of version **1.4.6**, Rennet has a crafting remainder configured so the container is returned after use. Update to 1.4.8 for this behaviour. Also in 1.4.6, bottles, bowls, and buckets used in Cooking Cauldron recipes are now correctly returned.
+  </Accordion>
+</AccordionGroup>
+
+## Finding the Meadow biome
+
+<AccordionGroup>
+  <Accordion title="How do I find the Meadow biome?">
+    Use the vanilla locate biome command from the chat:
+
+    ```text
+    /locate biome minecraft:meadow
+    ```
+
+    The command returns coordinates you can travel to or teleport directly. Meadow biomes generate as sub-biomes within mountainous and forested regions. If you are playing on a server, you need operator permissions to run this command.
+  </Accordion>
+
+  <Accordion title="Buffalos are not spawning in my world">
+    An invalid entry in the `spawns_buffalo` spawn tag was preventing Water Buffalo from spawning. This was fixed in version **1.4.6**. Update to 1.4.8 and Water Buffalo will spawn normally in Meadow biomes.
+  </Accordion>
+</AccordionGroup>
+
+## Bug reports and contributions
+
+<AccordionGroup>
+  <Accordion title="How do I report a bug?">
+    Open an issue on the [Meadow GitHub repository](https://github.com/Let-s-Do-Collection/Meadow). Include:
+
+    - Your Meadow version (current release is **1.4.8**)
+    - Your platform (Fabric or NeoForge) and Minecraft version
+    - A clear description of what you expected and what actually happened
+    - Any relevant crash logs or screenshots
+
+    Check the existing issues first to avoid duplicates.
+  </Accordion>
+
+  <Accordion title="How do I contribute a translation?">
+    Translations are contributed via Pull Request to the GitHub repository. The language files live under `common/src/main/resources/assets/meadow/lang/`. Copy `en_us.json` as your base, rename it to your locale code (for example `de_de.json`), translate the values, and open a PR. See the [contributing guidelines](https://github.com/Let-s-Do-Collection/Meadow/blob/main/CONTRIBUTING.md) for code style and commit message conventions.
+
+    Recent community translations include `ru_ru` (Russian), `zh_tw` (Traditional Chinese), and `ja_jp` (Japanese) — all submitted by contributors.
+  </Accordion>
+
+  <Accordion title="How do I contribute code or request a feature?">
+    Pull Requests are welcome. Follow the existing code style, ensure your build compiles without errors, and test your changes before submitting. Feature requests can be opened as suggestions on the GitHub issue tracker. See the full [contributing guidelines](https://github.com/Let-s-Do-Collection/Meadow/blob/main/CONTRIBUTING.md) for details.
+  </Accordion>
+</AccordionGroup>

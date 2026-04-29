@@ -1,0 +1,110 @@
+---
+title: "Meadow Mod Compatibility: Required and Optional Mods"
+description: "Required and optional mods for Meadow on Fabric and NeoForge, including JEI, REI, Farmer's Delight, TreeChop, CTM, and BetterLeaves."
+keywords: ["meadow compatibility", "meadow requirements", "jei", "rei", "farmers delight", "treechop", "architectury", "fabric", "neoforge"]
+---
+
+Meadow runs on Minecraft **1.21.1** for both **Fabric** and **NeoForge** using the Architectury API as a shared core. Beyond the required dependencies, Meadow ships built-in support for several popular mods — install them alongside Meadow and the integration activates automatically with no extra configuration.
+
+## Required dependencies
+
+You must install these mods for Meadow to load at all.
+
+<CardGroup cols={2}>
+  <Card title="Architectury API 13.0.8" icon="layer-group">
+    Required on both Fabric and NeoForge. Architectury provides the cross-platform abstraction layer Meadow is built on. Install it on both sides of a client-server setup.
+  </Card>
+  <Card title="Fabric Loader 0.17.2" icon="cube">
+    Required on Fabric only. The minimum supported Fabric Loader version for Meadow 1.4.8.
+  </Card>
+  <Card title="Fabric API 0.116.6+1.21.1" icon="cube">
+    Required on Fabric only. Provides core Fabric hooks. Install the version matching your Minecraft 1.21.1 build.
+  </Card>
+  <Card title="NeoForge 21.1.205" icon="cube">
+    Required on NeoForge only. Meadow targets NeoForge 21.1.205 for Minecraft 1.21.1.
+  </Card>
+</CardGroup>
+
+<Note>
+  Architectury API is the only dependency shared across both platforms. If you run a server, install Architectury on the server **and** on every client connecting to it.
+</Note>
+
+## Optional integrations
+
+Install any of the following mods and Meadow will activate the corresponding integration automatically.
+
+### Recipe viewers: JEI and REI
+
+<CardGroup cols={2}>
+  <Card title="JEI 19.22.0.315" icon="magnifying-glass">
+    Meadow registers three dedicated recipe categories in JEI: **Cheese Press**, **Cooking Cauldron**, and **Woodcutter**. Each category shows the correct station icon as a catalyst and supports recipe transfer — click a recipe in JEI to auto-fill the station's input slots.
+  </Card>
+  <Card title="REI 16.0.799" icon="magnifying-glass">
+    The REI plugin mirrors JEI's coverage: the same three recipe categories (Cheese Press, Cooking Cauldron, Woodcutter) are registered with their workstation icons. REI and JEI are mutually exclusive — install only one.
+  </Card>
+</CardGroup>
+
+<Tip>
+  If you see Meadow recipes missing from your recipe viewer, confirm you have the correct version listed above. Older JEI or REI builds may not recognise Meadow's custom recipe types.
+</Tip>
+
+### Mod menu and configuration
+
+<CardGroup cols={2}>
+  <Card title="ModMenu 11.0.3" icon="list">
+    Fabric only. Adds Meadow to the in-game mod list so you can access configuration from the mods screen. No extra setup required.
+  </Card>
+  <Card title="Cloth Config 11.1.136" icon="sliders">
+    Fabric only. Meadow uses Cloth Config as its configuration backend. Install this if you want to expose the Meadow config screen through ModMenu.
+  </Card>
+</CardGroup>
+
+### Farmer's Delight
+
+Meadow registers its cooking blocks under the `farmersdelight:heat_sources` tag. This means any Meadow block tagged as a heat source — such as the Tiled Stove — will function as a valid heat source for Farmer's Delight cooking recipes without any additional setup. Install Farmer's Delight alongside Meadow and the cross-mod cooking interactions are active immediately.
+
+### TreeChop
+
+Meadow registers its custom log and wood types with the TreeChop `choppables` tag, so TreeChop's felling mechanic works on Meadow trees out of the box. The following blocks are registered:
+
+- `meadow:alpine_birch_log`
+- `meadow:pine_log`
+- `meadow:pine_wood`
+- `meadow:stripped_pine_log`
+- `meadow:stripped_pine_wood`
+
+Alpine Birch leaves and Pine leaves are also registered under TreeChop's `leaves_like` tag, so the entire tree is removed cleanly in a single chop.
+
+### CTM and BetterLeaves
+
+As of version **1.4.5**, CTM (Connected Textures Mod) and BetterLeaves texture pack support are **built in** for both NeoForge and Fabric. You do not need to install a separate resource pack — Meadow ships the necessary texture data internally. If you have an older standalone CTM or BetterLeaves pack installed for Meadow, you can remove it.
+
+### Candlelight
+
+Meadow is compatible with Candlelight. A crash that occurred during initialization when both mods were loaded together was fixed in version **1.4.1** by making flammability registration thread-safe. Ensure you are running Meadow 1.4.1 or later if you use Candlelight.
+
+<Warning>
+  If you are on a Meadow version older than 1.4.1 and loading Candlelight, you will see a crash during initialization. Update Meadow to 1.4.8 to resolve it.
+</Warning>
+
+## Xaero's Minimap
+
+An incompatibility with Xaero's Minimap that caused sheep faces to not render correctly was fixed in Meadow **1.3.26**. The fix removed an unnecessary `ResourceLocation` subclass that conflicted with how Xaero's Minimap resolved textures. Update Meadow to 1.3.26 or later (1.4.8 is the current release) for full compatibility.
+
+## Compatibility summary
+
+| Mod | Type | Notes |
+|---|---|---|
+| Architectury API 13.0.8 | Required | Both platforms |
+| Fabric Loader 0.17.2 | Required | Fabric only |
+| Fabric API 0.116.6+1.21.1 | Required | Fabric only |
+| NeoForge 21.1.205 | Required | NeoForge only |
+| JEI 19.22.0.315 | Optional | Recipe viewer |
+| REI 16.0.799 | Optional | Recipe viewer |
+| ModMenu 11.0.3 | Optional | Fabric only |
+| Cloth Config 11.1.136 | Optional | Fabric only |
+| Farmer's Delight | Optional | Heat source tags |
+| TreeChop | Optional | Log chopping |
+| CTM / BetterLeaves | Built-in | Since 1.4.5 |
+| Candlelight | Compatible | Requires 1.4.1+ |
+| Xaero's Minimap | Compatible | Requires 1.3.26+ |

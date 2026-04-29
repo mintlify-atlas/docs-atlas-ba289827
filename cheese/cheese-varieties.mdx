@@ -1,0 +1,102 @@
+---
+title: "Cheese Varieties: All Seven Wheels and Their Uses"
+description: "Meadow adds seven cheese wheel varieties plus six cheese-based foods. Each wheel is sliceable, placeable, and sourced from a different milk type."
+keywords: ["cheese varieties", "cheese wheel", "cheese slice", "warped cheese", "amethyst cheese", "meadow food"]
+---
+
+Meadow produces seven distinct cheese wheels, each tied to a specific milk source. Every wheel is a placeable block that you can slice like a cake — right-clicking removes one slice at a time. The slices are food items you eat directly or use as ingredients in cooked dishes. Six additional cheese-based foods round out the selection, ranging from a simple Cheese Stick to a Sausage with Cheese.
+
+## Cheese wheels
+
+Each wheel is registered as a `CheeseWheelBlock`, a cake-like block with a `slices` state. When you right-click a placed wheel, one slice is removed and added to your inventory. You can also use a wheel item directly as an ingredient in Cooking Cauldron recipes without placing it first.
+
+<CardGroup cols={2}>
+  <Card title="Cheese Wheel" icon="cheese">
+    **Source:** Cow milk (`c:milks` tag)  
+    **Slice item:** `cheese_slice`  
+    **Block ID:** `meadow:cheese_wheel`
+  </Card>
+  <Card title="Sheep Cheese Wheel" icon="cheese">
+    **Source:** Sheep milk  
+    **Slice item:** `sheep_cheese_slice`  
+    **Block ID:** `meadow:sheep_cheese_wheel`
+  </Card>
+  <Card title="Grain Cheese Wheel" icon="cheese">
+    **Source:** Grain milk (Cooking Cauldron)  
+    **Slice item:** `grain_cheese_slice`  
+    **Block ID:** `meadow:grain_cheese_wheel`
+  </Card>
+  <Card title="Amethyst Cheese Wheel" icon="gem">
+    **Source:** Amethyst milk (Cooking Cauldron)  
+    **Slice item:** `amethyst_cheese_slice`  
+    **Block ID:** `meadow:amethyst_cheese_wheel`
+  </Card>
+  <Card title="Buffalo Cheese Wheel" icon="cheese">
+    **Source:** Water Buffalo milk  
+    **Slice item:** `buffalo_cheese_slice`  
+    **Block ID:** `meadow:buffalo_cheese_wheel`
+  </Card>
+  <Card title="Goat Cheese Wheel" icon="cheese">
+    **Source:** Goat milk  
+    **Slice item:** `goat_cheese_slice`  
+    **Block ID:** `meadow:goat_cheese_wheel`
+  </Card>
+  <Card title="Warped Cheese Wheel" icon="flame">
+    **Source:** Warped Wooly Cow milk  
+    **Slice item:** `warped_cheese_slice`  
+    **Block ID:** `meadow:warped_cheese_wheel`  
+    Grants **Fire Resistance** for 15 seconds when eaten.
+  </Card>
+</CardGroup>
+
+## Cheese slice nutrition comparison
+
+All standard cheese slices share the same base stats. The Warped Cheese Slice is the only one with a status effect.
+
+| Slice item | Nutrition | Saturation modifier | Effect |
+|------------|-----------|---------------------|--------|
+| `cheese_slice` | 6 | 0.8 | — |
+| `sheep_cheese_slice` | 6 | 0.8 | — |
+| `grain_cheese_slice` | 6 | 0.8 | — |
+| `amethyst_cheese_slice` | 6 | 0.8 | — |
+| `buffalo_cheese_slice` | 6 | 0.8 | — |
+| `goat_cheese_slice` | 6 | 0.8 | — |
+| `warped_cheese_slice` | 6 | 0.8 | Fire Resistance I (15 s, 100% chance) |
+
+<Note>
+  Warped Cheese Slice applies `MobEffects.FIRE_RESISTANCE` at amplifier 1 for 300 ticks (15 seconds) with a 100% application probability. Keep a stack on hand when exploring the Nether.
+</Note>
+
+## Obtaining the less common milks
+
+Two of the seven wheels require milk you cannot collect directly from an animal:
+
+**Grain milk** — Simmer three wheat items and a Wooden Bucket in the Cooking Cauldron with 20 units of water for 100 seconds. Produces one `wooden_grain_milk_bucket`.
+
+**Amethyst milk** — Simmer one Amethyst Cluster, any salt, and any cow milk in the Cooking Cauldron with 2 units of water for 30 seconds. Produces one `wooden_amethyst_milk_bucket`.
+
+## Cheese-based foods
+
+In addition to the seven slice types, Meadow includes six prepared cheese foods. Most are crafted at a Crafting Table; the Sausage with Cheese is made in the Cooking Cauldron.
+
+| Item | Nutrition | Saturation modifier | Notes |
+|------|-----------|---------------------|-------|
+| `cheesecake_slice` | 7 | 0.8 | Sliced from a placed Cheesecake block |
+| `cheese_tart_slice` | 7 | 0.8 | Sliced from a placed Cheese Tart block |
+| `cheese_sandwich` | 7 | 0.7 | — |
+| `cheese_roll` | 7 | 0.8 | — |
+| `cheese_stick` | 6 | 0.6 | Produced by dipping bread in the [Fondue Pot](/cheese/fondue) |
+| `sausage_with_cheese` | 8 | 0.9 | Cooked in the [Cooking Cauldron](/cheese/cooking-cauldron) |
+
+<Tip>
+  The Sausage with Cheese is the most filling cheese-based food in Meadow, surpassed only by Roasted Buffalo Ham. It takes raw buffalo meat, any salt, and any cheese slice cooked together with a small amount of water.
+</Tip>
+
+## Using cheese wheels as ingredients
+
+All cheese wheel blocks and their slices satisfy the `c:cheese` tag used in Cooking Cauldron recipes. You do not need to pre-slice a wheel — placing the whole wheel item into a Cauldron ingredient slot works just as well as a single slice.
+
+Recipes that accept `c:cheese`:
+
+- **Sausage with Cheese** — raw buffalo meat + salt + cheese → 2× sausage
+- **Rabbit Stew (cheese variant)** — baked potato + cooked rabbit + bowl + carrot + cheese → 6× rabbit stew

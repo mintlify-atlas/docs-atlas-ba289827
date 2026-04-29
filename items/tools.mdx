@@ -1,0 +1,69 @@
+---
+title: 'Meadow Tools: Watering Can, Buckets, and Ingredients'
+description: 'Watering Can, Wooden Bucket, all milk bucket variants, Alpine Salt, Rennet, Pine Boats, and their crafting details for the Meadow mod.'
+keywords: ['watering can', 'wooden bucket', 'milk bucket', 'alpine salt', 'rennet', 'pine boat', 'meadow mod', 'tools']
+---
+
+Meadow adds several practical tools and ingredients that support the mod's farming, milking, and cheese-making loop. You collect raw materials with the Watering Can and Wooden Bucket, refine them into ingredients like Alpine Salt and Rennet, and then press them into cheese at the Cheese Form.
+
+## Watering Can
+
+The `watering_can` item is a `WateringCanItem` with **5 durability**.
+
+Right-click on any crop to water it. Watering accelerates crop growth by triggering a random tick, so you can speed up harvests without waiting for natural ticks. Each use consumes one durability point, giving you five uses before the can breaks.
+
+<Note>
+The Watering Can block (`watering_can`) is registered separately from the item and is not obtainable on its own — you always interact with it as an item in your hand.
+</Note>
+
+## Wooden Bucket
+
+The `wooden_bucket` is a `WoodenBucket` that stacks up to **16** per slot when empty. Use it to:
+
+- Collect water (produces `wooden_water_bucket`)
+- Milk cows and other animals (produces one of the milk bucket variants below)
+
+### Wooden Water Bucket
+
+`wooden_water_bucket` is a filled `WoodenBucket` with fluid `WATER`. It stacks to 1. When you use it, the liquid empties and you receive a `wooden_bucket` as the craft remainder.
+
+## Milk buckets
+
+Each Wooly Cow subspecies and vanilla animal produces its own milk bucket. All milk buckets are `WoodenMilkBucket` instances that stack to 1 and yield a `wooden_bucket` as the craft remainder when consumed.
+
+| Bucket | ID | Source animal |
+|---|---|---|
+| Wooden Milk Bucket | `wooden_milk_bucket` | Vanilla cow |
+| Wooden Sheep Milk Bucket | `wooden_sheep_milk_bucket` | Sheep |
+| Wooden Buffalo Milk Bucket | `wooden_buffalo_milk_bucket` | Water Buffalo |
+| Wooden Goat Milk Bucket | `wooden_goat_milk_bucket` | Goat |
+| Wooden Warped Milk Bucket | `wooden_warped_milk_bucket` | Warped Wooly Cow |
+| Wooden Grain Milk Bucket | `wooden_grain_milk_bucket` | Grain variant |
+| Wooden Amethyst Milk Bucket | `wooden_amethyst_milk_bucket` | Amethyst variant |
+
+<Tip>
+Keep a stack of empty wooden buckets on you when you head out to milk the herd. Because they stack to 16, you can carry enough empties for a full milking round in a single inventory slot.
+</Tip>
+
+## Ingredients
+
+### Alpine Salt
+
+`alpine_salt` is a crafting ingredient obtained by **smelting or blasting** `alpine_salt_ore`. The ore spawns in alpine terrain alongside other alpine ore variants. Alpine Salt feeds into cheese and food recipes throughout the mod.
+
+### Rennet
+
+`rennet` is a crafting ingredient with `Items.GLASS_BOTTLE` as its craft remainder. When you use Rennet in a recipe, you always recover an empty glass bottle, so keep a supply of bottles alongside your Rennet stack.
+
+## Boats
+
+Pine boats let you travel waterways in an alpine style.
+
+<CardGroup cols={2}>
+  <Card title="Pine Boat" icon="sailboat">
+    `pine_boat` — A standard `PineBoatItem` for solo river travel. Crafted from pine planks.
+  </Card>
+  <Card title="Pine Chest Boat" icon="sailboat">
+    `pine_chest_boat` — A chest-equipped variant that adds a full chest's storage capacity while afloat.
+  </Card>
+</CardGroup>

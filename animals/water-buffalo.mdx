@@ -1,0 +1,129 @@
+---
+title: 'Water Buffalo, Wooden Buckets & Milk Types'
+description: 'Learn how to milk the Water Buffalo, craft the Wooden Bucket, and use all seven milk types to produce every cheese variety in Meadow.'
+keywords: ['water buffalo', 'wooden bucket', 'buffalo milk', 'milking', 'cheese', 'meadow mod', 'milk types']
+---
+
+The Water Buffalo is a large bovine added by Meadow that behaves like a vanilla Cow in most respects — it grazes, breeds using wheat, and follows parents as a calf — but it produces **Buffalo Milk** instead of regular cow milk and announces itself with fully custom ambient, hurt, and death sounds. Milking the buffalo is how you unlock Buffalo Cheese, one of several cheese varieties tied to Meadow's distinct milk system. This page covers the Water Buffalo in detail and documents the Wooden Bucket item and every milk type the mod introduces.
+
+## Water Buffalo
+
+The Water Buffalo (`meadow:water_buffalo`) extends the vanilla `Cow` class, inheriting all standard AI goals and breeding behavior. Its entity size matches the Wooly Cow: 0.9 × 1.4 blocks. Attribute values use the standard cow attribute preset (`Cow.createAttributes()`).
+
+<CardGroup cols={2}>
+  <Card title="Sounds" icon="volume-2">
+    Uses `BUFFALO_AMBIENT`, `BUFFALO_HURT`, and `BUFFALO_DEATH` from `SoundEventRegistry` — distinct from both vanilla cows and Wooly Cows.
+  </Card>
+  <Card title="Milk" icon="droplet">
+    Right-clicking with a Wooden Bucket on an adult Water Buffalo fills it with `wooden_buffalo_milk_bucket` (Buffalo Milk).
+  </Card>
+  <Card title="Breeding" icon="heart">
+    Feed two adults wheat to breed. Offspring is always a Water Buffalo — variant logic from the Wooly Cow does not apply here.
+  </Card>
+  <Card title="Spawn egg" icon="egg">
+    Use `water_buffalo_spawn_egg` to place a Water Buffalo directly in any biome.
+  </Card>
+</CardGroup>
+
+### Milking the Water Buffalo
+
+Right-clicking an adult Water Buffalo with a **Wooden Bucket** in hand triggers the vanilla cow-milk sound and swaps the bucket for a filled `wooden_buffalo_milk_bucket`. Baby buffaloes cannot be milked.
+
+<Steps>
+  <Step title="Obtain a Wooden Bucket">
+    Craft the Wooden Bucket from planks (see below). It stacks to 16, so you can carry a large supply.
+  </Step>
+  <Step title="Find an adult Water Buffalo">
+    Water Buffaloes spawn naturally in the world. Use `water_buffalo_spawn_egg` if you want to establish a managed herd.
+  </Step>
+  <Step title="Right-click to milk">
+    The Wooden Bucket in your hand is consumed and replaced with a `wooden_buffalo_milk_bucket`. There is no cooldown — milk as many times as you have buckets.
+  </Step>
+  <Step title="Use the milk">
+    Take the Buffalo Milk to a Cheese Form with Alpine Salt and Rennet to press it into Buffalo Cheese.
+  </Step>
+</Steps>
+
+---
+
+## The Wooden Bucket
+
+The **Wooden Bucket** (`meadow:wooden_bucket`) is the tool you use to collect milk from every Meadow animal. It stacks up to 16 in a single inventory slot, which makes carrying a large supply into the field practical. Once filled, each milk bucket stacks to 1 and returns an empty Wooden Bucket as a crafting remainder when consumed.
+
+<Note>
+Standard iron Buckets do not work with Meadow animals. You must use the Wooden Bucket for all milking interactions.
+</Note>
+
+The Wooden Bucket also functions as a water carrier (`wooden_water_bucket`) for filling the Wooden Cauldron, but its primary role in the animals-and-milking loop is collecting milk.
+
+---
+
+## All milk types
+
+Meadow introduces seven distinct milk types, each tied to a specific animal or source and each corresponding to a unique cheese variety. Every milk is stored in its own Wooden Bucket item.
+
+| Milk bucket | Item ID | Source | Cheese produced |
+|---|---|---|---|
+| Cow Milk | `wooden_milk_bucket` | Vanilla Cow, Highland Wooly Cow, Umbra Wooly Cow | Cheese Wheel |
+| Sheep Milk | `wooden_sheep_milk_bucket` | Vanilla Sheep (via Meadow interaction) | Sheep Cheese Wheel |
+| Buffalo Milk | `wooden_buffalo_milk_bucket` | Water Buffalo | Buffalo Cheese Wheel |
+| Goat Milk | `wooden_goat_milk_bucket` | Vanilla Goat (via Meadow interaction) | Goat Cheese Wheel |
+| Warped Milk | `wooden_warped_milk_bucket` | Warped Wooly Cow | Warped Cheese Wheel |
+| Grain Milk | `wooden_grain_milk_bucket` | Crafted / alternate source | Grain Cheese Wheel |
+| Amethyst Milk | `wooden_amethyst_milk_bucket` | Crafted / alternate source | Amethyst Cheese Wheel |
+
+<Tip>
+Warped Cheese grants **Fire Resistance** when eaten, making Warped Milk the most valuable milk for players venturing into the Nether. Farm the Warped Wooly Cow specifically if you need a steady supply.
+</Tip>
+
+### Cheese wheel reference
+
+<Tabs>
+  <Tab title="Cow milk cheeses">
+
+| Cheese | Slice nutrition | Saturation | Special effect |
+|---|---|---|---|
+| Cheese Wheel | 6 | 0.8 | None |
+| Cheesecake | 7 | 0.8 | None |
+| Cheese Tart | 7 | 0.8 | None |
+
+  </Tab>
+  <Tab title="Animal milk cheeses">
+
+| Cheese | Source milk | Slice nutrition | Saturation | Special effect |
+|---|---|---|---|---|
+| Sheep Cheese Wheel | Sheep Milk | 6 | 0.8 | None |
+| Buffalo Cheese Wheel | Buffalo Milk | 6 | 0.8 | None |
+| Goat Cheese Wheel | Goat Milk | 6 | 0.8 | None |
+
+  </Tab>
+  <Tab title="Special cheeses">
+
+| Cheese | Source milk | Slice nutrition | Saturation | Special effect |
+|---|---|---|---|---|
+| Warped Cheese Wheel | Warped Milk | 6 | 0.8 | Fire Resistance (300 ticks / 15 s) |
+| Grain Cheese Wheel | Grain Milk | 6 | 0.8 | None |
+| Amethyst Cheese Wheel | Amethyst Milk | 6 | 0.8 | None |
+
+  </Tab>
+</Tabs>
+
+### Milk-to-cheese mapping summary
+
+```
+Vanilla Cow / Highland Wooly Cow / Umbra Wooly Cow
+  → wooden_milk_bucket → Cheese Wheel / Cheesecake / Cheese Tart
+
+Water Buffalo
+  → wooden_buffalo_milk_bucket → Buffalo Cheese Wheel
+
+Warped Wooly Cow
+  → wooden_warped_milk_bucket → Warped Cheese Wheel (Fire Resistance)
+
+Vanilla Sheep  →  wooden_sheep_milk_bucket  →  Sheep Cheese Wheel
+Vanilla Goat   →  wooden_goat_milk_bucket   →  Goat Cheese Wheel
+Grain source   →  wooden_grain_milk_bucket  →  Grain Cheese Wheel
+Amethyst src   →  wooden_amethyst_milk_bucket → Amethyst Cheese Wheel
+```
+
+All cheese wheels sit on a Cheese Rack or are placed as block-form wheels that you right-click to slice.

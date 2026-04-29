@@ -1,0 +1,117 @@
+---
+title: 'Alpine Ores: Salt, Coal, Iron, and More in Limestone'
+description: 'Find and mine every Alpine ore variant that generates in Meadow biomes, including salt, coal, iron, gold, and more embedded in limestone.'
+keywords: ['meadow', 'alpine ore', 'limestone', 'alpine salt', 'ores', 'world generation', 'mining']
+---
+
+Meadow introduces a full suite of Alpine ore variants — stone-textured counterparts to vanilla ores that generate exclusively within Meadow biomes. They are embedded in limestone, the mod's primary stone layer that replaces standard stone across alpine terrain. If you want Alpine Salt for cooking and cheesemaking, or simply prefer the pale limestone aesthetic for building, understanding where these resources generate will save you a lot of digging.
+
+---
+
+## Limestone
+
+Limestone is the foundation of Meadow's underground. It is not an ore in the traditional sense — you do not smelt or process it — but it is the host rock for all Alpine ores, so you will encounter it constantly while mining.
+
+| Property | Value |
+|---|---|
+| Block ID | `meadow:limestone` |
+| Hardness | Same as stone |
+| Tool | Pickaxe |
+| Generates | Y 16 to Y 256, 10 attempts per chunk |
+| Vein size | Up to 21 blocks |
+
+Limestone replaces `minecraft:stone` during world generation. You can craft it into slabs, stairs, walls, bricks, mossy bricks, cobbled limestone, polished limestone, and chiseled limestone — all available as full building sets.
+
+<Tip>
+If you want large quantities of limestone for building, branch-mine between Y 64 and Y 128 inside a Meadow biome. Veins are large (size 21) and generation is unrestricted, so nearly every tunnel will expose several.
+</Tip>
+
+---
+
+## Alpine Salt Ore
+
+Alpine Salt Ore is the only ore in Meadow with its own configured feature — it does not mirror a vanilla ore type. Mining it yields **Alpine Salt**, a key ingredient used in the mod's cooking and cheesemaking recipes.
+
+| Property | Value |
+|---|---|
+| Block ID | `meadow:alpine_salt_ore` |
+| Host rock | `meadow:limestone` |
+| Tool | Pickaxe |
+| XP on break | 0–2 (UniformInt) |
+| Drops | Alpine Salt (`meadow:alpine_salt`) |
+| Smelting / blasting | Yields Alpine Salt |
+
+Alpine Salt Ore generates in two overlapping passes:
+
+| Pass | Height range | Attempts per chunk | Distribution | Air exposure discard |
+|---|---|---|---|---|
+| `ore_salt_upper` | Y 136 to world top | 22 | Uniform | 0% (always places) |
+| `ore_salt_buried` | Y 0 to Y 192 | 32 | Trapezoid (peaks mid-range) | 50% |
+
+The upper pass generates salt near the surface in exposed cliff faces and outcrops. The buried pass is denser overall (32 attempts) but discards half of any vein blocks exposed to air, keeping deeper veins hidden underground. The trapezoid distribution means the buried pass peaks around Y 96.
+
+<Note>
+Both passes replace only `meadow:limestone`, not vanilla stone. You must be mining in limestone-bearing terrain — i.e., inside a Meadow biome — for Alpine Salt Ore to appear.
+</Note>
+
+---
+
+## Other Alpine ores
+
+All remaining Alpine ores are limestone-hosted versions of vanilla ores. They use the same block registration pattern — each is a `DropExperienceBlock` with stone-coloured properties and a hardness of 3–4. Because only `ore_limestone`, `ore_salt_buried`, and `ore_salt_upper` have dedicated configured features and placed features in the data pack, these ores follow standard vanilla distribution rules within the Meadow biome's ore generation context.
+
+<CardGroup cols={2}>
+  <Card title="Alpine Coal Ore" icon="gem">
+    **Block ID:** `meadow:alpine_coal_ore`
+
+    Drops coal and grants 0–2 XP per block (UniformInt). Shares the same XP range as Alpine Salt Ore. Use it as you would any coal deposit — fuel for furnaces or base-level torchmaking.
+  </Card>
+  <Card title="Alpine Lapis Ore" icon="gem">
+    **Block ID:** `meadow:alpine_lapis_ore`
+
+    Drops lapis lazuli and grants 0–1 XP. Useful for enchanting. Has a hardness of 4 (slightly tougher than standard stone).
+  </Card>
+  <Card title="Alpine Gold Ore" icon="gem">
+    **Block ID:** `meadow:alpine_gold_ore`
+
+    Drops raw gold and grants 0–1 XP. Smelt it into gold ingots as normal. Uses stone map colour and standard stone instrument.
+  </Card>
+  <Card title="Alpine Emerald Ore" icon="gem">
+    **Block ID:** `meadow:alpine_emerald_ore`
+
+    Drops an emerald and grants 0–1 XP. Hardness 4. Useful for trading with the villagers that spawn in Meadow's logging camps, monuments, and observation posts.
+  </Card>
+  <Card title="Alpine Iron Ore" icon="gem">
+    **Block ID:** `meadow:alpine_iron_ore`
+
+    Drops raw iron and grants 0–1 XP. Hardness 4. Smelt or blast it into iron ingots for all standard crafting.
+  </Card>
+  <Card title="Alpine Copper Ore" icon="gem">
+    **Block ID:** `meadow:alpine_copper_ore`
+
+    Drops raw copper and grants 0–1 XP. Smelt into copper ingots. Hardness 4.
+  </Card>
+  <Card title="Alpine Diamond Ore" icon="gem">
+    **Block ID:** `meadow:alpine_diamond_ore`
+
+    Drops a diamond and grants 0–1 XP. Hardness 4. Fortune enchantment applies as normal for extra drops.
+  </Card>
+  <Card title="Alpine Redstone Ore" icon="gem">
+    **Block ID:** `meadow:alpine_redstone_ore`
+
+    Drops redstone dust and grants 0–1 XP. Hardness 4. Activates (lights up) when stepped on, just like vanilla redstone ore.
+  </Card>
+</CardGroup>
+
+---
+
+## Mining tips
+
+<Tip>
+Alpine Salt is the most unique resource in this group — you cannot obtain it from vanilla stone layers. Prioritise finding a Meadow biome if you need salt for cooking recipes.
+</Tip>
+
+- **Surface mining:** The `ore_salt_upper` pass (Y 136 to top) generates in cliffs and exposed hillsides with no air-exposure penalty, so you can find Alpine Salt Ore in open terrain without going underground.
+- **Branch mining:** For salt in quantity, branch-mine at Y 96 inside a Meadow biome. The `ore_salt_buried` trapezoid distribution peaks near this height, and the buried pass's 32 attempts per chunk is generous.
+- **Silk Touch:** You can mine any Alpine ore block with Silk Touch to collect the block itself for decoration or later processing.
+- **Fortune:** Fortune applies to all Alpine ores that drop items directly (coal, lapis, emerald, diamond, redstone). It does not increase raw drops (iron, gold, copper).

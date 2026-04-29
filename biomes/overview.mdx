@@ -1,0 +1,79 @@
+---
+title: 'The Meadow Biome: Exploring Alpine and Forest Areas'
+description: 'Discover the Alpine and Forest Meadow sub-biomes added by Meadow — unique terrain, trees, flowers, structures, and animals inspired by life in the Alps.'
+keywords: ['meadow', 'alpine meadow', 'forest meadow', 'biome', 'minecraft', 'lets do', 'pine trees', 'limestone']
+---
+
+Meadow is one of the oldest mods in the Let's Do collection. Rather than adding an entirely new biome to the world, it transforms the vanilla `minecraft:meadow` biome into a rich Alpine setting. When you load a world with Meadow installed, the existing meadow biome gains a complete overhaul: new trees replace the default vegetation, flowers unique to the Alps bloom across the hillsides, limestone shapes the terrain, and a handful of handcrafted structures give the landscape a lived-in quality. Everything works within the biome you already know how to find — no new biome IDs, no extra world-generation overhead.
+
+## Two faces of the meadow
+
+The overhaul produces two distinct visual environments depending on how the vanilla meadow was generated. Both share the same biome tag (`meadow:is_meadow`) and receive identical feature injection, but the difference in terrain shape and tree density makes them feel quite different to explore.
+
+<CardGroup cols={2}>
+  <Card title="Alpine Meadow" icon="sun">
+    Open, wind-swept hillsides with sparse tree cover. Alpine Birch trees appear at a high rate (40 %), while scattered small pines and the occasional oak bush break up the grass. Flowers bloom in dense noise-driven patches. Limestone boulders and cobbled limestone protrude from the slope. The custom grass color (`#8DC560`) and foliage tint (`#598F47`) give the hills a bright, sun-drenched look that reads as the upper pasture.
+  </Card>
+  <Card title="Forest Meadow" icon="tree-pine">
+    Where the vanilla meadow meets taller terrain, trees pack together tightly using noise-based placement. Pine, Yellow Pine, decorated Pine, Alpine Birch, and small oak bushes all compete for space. Fallen pine logs add natural clutter. The same limestone surface features appear here, but the dense canopy creates a darker, wilder feel — more like a transitional Alpine forest than an open pasture.
+  </Card>
+</CardGroup>
+
+<Note>
+  Both environments are the same `minecraft:meadow` biome. The difference you see comes from terrain shape and the two separate placed-feature lists (`meadow_trees` for sparse cover, `forest_trees` for dense cover) that the mod injects into the biome simultaneously.
+</Note>
+
+## How to find meadow biomes
+
+Meadow biomes generate in mountainous regions alongside peaks, groves, and snowy slopes. Use the following strategies to locate them quickly.
+
+- **`/locate biome minecraft:meadow`** — the fastest option in a world where you have operator access or cheats enabled. (In older Minecraft versions this was `/locatebiome`; in 1.21.1 use `/locate biome`.)
+- **Travel toward mountain ranges** — meadows generate on the shoulders and lower ridges of mountain chains, often between `y=60` and `y=120`.
+- **Look for the grass color** — the custom grass tint (`#8DC560`) is noticeably brighter and yellower than a vanilla plains biome; it is visible from a distance.
+- **Listen for open space** — meadows tend to have fewer tall trees than adjacent biomes, so you will hear the wind rather than leaves.
+
+<Tip>
+  The biome still generates with vanilla meadow rules, meaning it typically appears between a lush biome and a mountain peak. Approach from a river valley and climb toward the snowline — you are likely to pass through a meadow on the way.
+</Tip>
+
+## What the Alpine Meadow offers
+
+The open meadow variant favors horizontal exploration. Flower fields stretch across wide plateaus, eriophorum cotton-grass fills lower, damper patches, and limestone boulders mark the edges of small cliffs.
+
+<AccordionGroup>
+  <Accordion title="Vegetation and flora">
+    Five Alpine flowers — Alpine Poppy, Enzian, Delphinium, Saxifrage, and Fire Lily — generate in noise-driven clusters using a shared flower-field patch feature. Eriophorum (short cotton-grass) and Tall Eriophorum appear in random patches weighted 85 % to 15 % respectively. Small Fir grows as a two-block-tall double plant on grass, dirt, and coarse dirt. All five flowers can be placed in vanilla flower pots for interior decoration.
+  </Accordion>
+  <Accordion title="Trees">
+    Sparse tree placement (`rarity_filter` chance of 1-in-44 per chunk attempt) uses the `meadow_trees` selector. Alpine Birch dominates at a 40 % draw chance, growing up to 22 blocks tall with custom hanging-leaf foliage. Small Pines serve as the default fallback, while decorated Pines and standard Pines appear at 10 % each. Oak bushes fill in at 5 %, keeping the overall feel open.
+  </Accordion>
+  <Accordion title="Terrain surface">
+    Grass blocks on slopes are partially replaced with Cobbled Limestone and Coarse Dirt using noise-based ore-replacement passes. Limestone Boulder clusters scatter across the surface (up to 128 placement attempts per chunk). Limestone Slab outcrops also generate. Beneath the surface, Stone is replaced with Limestone in large veins (size 64, 100 attempts per chunk).
+  </Accordion>
+  <Accordion title="Structures">
+    Four structures spawn in the meadow biome: the **Chalet**, the **Chapel**, the **Monument**, and the **Observation Post**. The Chalet and Chapel use thin terrain beard-adaptation and project to world surface. The Monument and Observation Post spawn as surface structures with villager spawn overrides (1–4 villagers per structure).
+  </Accordion>
+  <Accordion title="Animal spawns">
+    Wooly Cows (Highland variant) spawn in the meadow biome. Water Buffalo spawn in rivers, savannas, and swamps rather than the meadow itself. The Umbra Wooly Cow spawns near Woodland Mansions; the Warped Wooly Cow spawns in Warped Forests.
+  </Accordion>
+</AccordionGroup>
+
+## What the Forest Meadow offers
+
+The forested variant is wilder and richer in materials. The `forest_trees` selector fires as a noise-based count feature, meaning tree density scales with terrain noise — you can walk from a tight grove into a clearing within a few dozen blocks.
+
+<AccordionGroup>
+  <Accordion title="Tree mix">
+    The forest selector draws from six tree types: standard Pine (20 %), decorated Pine with coarse-dirt and rooted-dirt ground alteration (35 %), Yellow Pine with golden-tinted leaves (35 %), Alpine Birch (15 %), small compact Pine (5 %), and oak bush (10 %). All pines grow 15–21 blocks tall using a straight trunk placer. Fallen pine logs (4–8 blocks, oriented in any cardinal direction, occasionally topped with moss carpet) add natural debris.
+  </Accordion>
+  <Accordion title="Flora and terrain">
+    The same flower fields and eriophorum patches that appear in the open meadow generate here too. Mossy Cobbled Limestone boulders spawn near water features. The underground limestone replacement is identical between both variants.
+  </Accordion>
+  <Accordion title="Structures">
+    The **Logging Camp** generates exclusively within forest-heavy meadow terrain. It spawns as a surface structure with beard-box terrain adaptation, a smaller 40-block max radius, and 1–4 villager spawns. This structure is the most likely place to find pine wood furniture and cheese-making equipment in the world.
+  </Accordion>
+</AccordionGroup>
+
+## Climate and atmosphere
+
+Meadow targets the Alpine aesthetic of central Europe — mountain pastures, limestone ridges, and conifer forests. The custom biome effect colors reinforce this: the grass reads as a bright alpine green-yellow, while the foliage leans toward a muted forest green. Vanilla meadow flowers and trees are removed on load, so you will not see poppies or oak trees competing with the Alpine palette. The result is a biome that feels cohesive from the moment you step in — fresh, high-altitude air translated into block form.

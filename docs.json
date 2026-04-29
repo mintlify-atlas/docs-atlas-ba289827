@@ -1,126 +1,89 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Meadow",
+  "theme": "almond",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#e0b45f",
+    "light": "#89540f",
+    "dark": "#e6dbc4"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "tabs": [
-      {
-        "tab": "Guides",
-        "groups": [
-          {
-            "group": "Getting started",
-            "pages": [
-              "index",
-              "quickstart",
-              "development"
-            ]
-          },
-          {
-            "group": "Customization",
-            "pages": [
-              "essentials/settings",
-              "essentials/navigation"
-            ]
-          },
-          {
-            "group": "Writing content",
-            "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/components",
-              "essentials/reusable-snippets"
-            ]
-          },
-          {
-            "group": "Agent ready",
-            "pages": [
-              "agent-ready/prompt",
-              "agent-ready/visibility",
-              "agent-ready/contextual",
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "API reference",
-        "groups": [
-          {
-            "group": "API documentation",
-            "pages": [
-              "api-reference/introduction"
-            ]
-          },
-          {
-            "group": "Endpoint examples",
-            "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
-            ]
-          }
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
+  "favicon": "https://media.brand.dev/75cf29af-d0cf-40f6-85b9-7f21d864faf4.png",
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/Let-s-Do-Collection/Meadow"
     }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/Let-s-Do-Collection/Meadow"
     }
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting Started",
+        "pages": [
+          "introduction",
+          "installation"
+        ]
+      },
+      {
+        "group": "The Meadow Biome",
+        "pages": [
+          "biomes/overview",
+          "biomes/flora-and-terrain"
+        ]
+      },
+      {
+        "group": "Animals & Milking",
+        "pages": [
+          "animals/wooly-cow",
+          "animals/water-buffalo"
+        ]
+      },
+      {
+        "group": "Cheese Crafting",
+        "pages": [
+          "cheese/cheese-form",
+          "cheese/cheese-varieties",
+          "cheese/cooking-cauldron",
+          "cheese/fondue"
+        ]
+      },
+      {
+        "group": "Blocks & Items",
+        "pages": [
+          "blocks/pine-wood",
+          "blocks/limestone",
+          "blocks/decorations",
+          "blocks/felted-wool-and-beds",
+          "items/tools",
+          "items/fur-armor"
+        ]
+      },
+      {
+        "group": "Crafting Stations",
+        "pages": [
+          "stations/woodcutter",
+          "stations/cooking-frame",
+          "stations/felting-needle"
+        ]
+      },
+      {
+        "group": "World Generation",
+        "pages": [
+          "worldgen/structures",
+          "worldgen/ores"
+        ]
+      },
+      {
+        "group": "Compatibility & FAQ",
+        "pages": [
+          "compatibility",
+          "faq"
+        ]
+      }
+    ]
   }
 }

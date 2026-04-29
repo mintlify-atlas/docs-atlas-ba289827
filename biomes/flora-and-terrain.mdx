@@ -1,0 +1,138 @@
+---
+title: 'Meadow Biome: Alpine Flora, Trees, and Terrain Features'
+description: 'Every plant, tree, ore, and terrain block Meadow generates in the Alpine meadow biome — from Enzian flowers to limestone boulders and Alpine Salt ore.'
+keywords: ['alpine poppy', 'enzian', 'delphinium', 'saxifrage', 'eriophorum', 'fire lily', 'small fir', 'pine tree', 'alpine birch', 'limestone', 'alpine salt', 'meadow biome']
+---
+
+The meadow biome overhaul injects a full suite of Alpine flora and terrain features into `minecraft:meadow` at world-generation time. Every flower, tree, rock formation, and ore deposit described on this page generates automatically — you do not need to craft or place anything to encounter them. Understanding where each feature appears and how it generates helps you plan builds, locate resources, and appreciate the layered detail the mod adds to the landscape.
+
+## Alpine flowers
+
+Five distinct flowers generate in a single noise-driven patch feature (`flower_field_patch`). The placement system uses Minecraft's built-in noise provider to distribute the flowers in organic bands rather than uniformly, so you will find hillsides dominated by one species that gradually give way to another.
+
+<CardGroup cols={3}>
+  <Card title="Alpine Poppy" icon="flower">
+    A bright, delicate bloom. Generates as part of the shared flower-field noise patch alongside the other four Alpine flowers. Can be placed in a vanilla flower pot.
+  </Card>
+  <Card title="Enzian" icon="flower-2">
+    A deep-blue Alpine gentian. Shares the flower patch feature with Alpine Poppy, Delphinium, Saxifrage, and Fire Lily. Potted variant available (`potted_enzian`).
+  </Card>
+  <Card title="Delphinium" icon="flower">
+    A tall, spired flower common to Alpine meadows. Part of the five-flower noise patch. Can be potted.
+  </Card>
+  <Card title="Saxifrage" icon="leaf">
+    A low-growing Alpine rock flower. Included in the shared noise-patch placement. Potted variant available.
+  </Card>
+  <Card title="Fire Lily" icon="flame">
+    A vivid orange-red lily. Rounds out the five-flower patch set. Has a potted form (`potted_fire_lily`).
+  </Card>
+  <Card title="Eriophorum" icon="wind">
+    Cotton-grass that generates in a separate random patch (80 tries, spread 4 wide, 1 tall). 85 % of placements are the single-block form; 15 % are the two-block Tall Eriophorum. Only grows on grass blocks. Potted variant available for the short form.
+  </Card>
+</CardGroup>
+
+<Note>
+  All five noise-patch flowers share a single configured feature (`meadow:flower_field_patch`) driven by seed `4885` at scale `0.030833`. The same feature fires once per chunk attempt, but the noise-based count placement (`noise_to_count_ratio: 80`) means flower density varies significantly across the biome.
+</Note>
+
+### Using flowers in decoration
+
+Every flower listed above has a registered `FlowerPotBlock` variant. Right-click a vanilla flower pot with any of the flowers to pot them. The mod also provides larger decorative vessels — the **Wooden Flower Pot (Big)**, **Wooden Flower Pot (Small)**, and **Wooden Flower Box** — which accept the same flowers and integrate with the Pine wood furniture set.
+
+<Tip>
+  All five Alpine flowers apply a short Instant Health effect when used as potion ingredients via a suspicious stew, matching the behavior of vanilla dandelions and poppies. They work in any recipe that calls for a flower.
+</Tip>
+
+## Trees
+
+Meadow adds three entirely new tree species with custom log and leaf blocks, plus a small pine variant. Both the open meadow and forested meadow draw from these species; the proportions differ between the two placement selectors.
+
+<AccordionGroup>
+  <Accordion title="Pine tree (standard, decorated, and small)">
+    The Pine is the primary conifer of the Alpine meadow. All variants use `meadow:pine_log` for the trunk and `meadow:pine_leaves` (with `snowy: true`) for foliage, shaped by a custom `meadow:pine_foliage_placer`.
+
+    - **Standard Pine** — 15–21 blocks tall (base 15 + up to 6 random). No ground decoration.
+    - **Decorated Pine** — identical height range, but the `alter_ground` decorator randomly replaces nearby grass with Coarse Dirt (weight 3), Rooted Dirt (weight 1), or Grass Block (weight 1), creating a natural debris ring at the base.
+    - **Small Pine** — uses the `mega_pine_foliage_placer` for a compact crown 9–12 blocks tall. Appears as the default fallback in the open-meadow tree selector and occasionally in the forest selector (5 % draw chance).
+
+    Pine logs, planks, and the full Pine wood set are the primary building material of the mod. You can also grow any of the three from a **Pine Sapling** or **Potted Pine Sapling**.
+  </Accordion>
+  <Accordion title="Yellow Pine tree">
+    The Yellow Pine uses the same trunk and shape as a standard Pine, but its leaves use `meadow:yellow_pine_leaves`, giving the canopy a warm amber-yellow tint. Height ranges from 12–18 blocks (base 12 + up to 6 random). It draws at 35 % in the forest selector and does not appear in the open-meadow selector, making it a forest-only species in practice.
+
+    Grow your own from a **Yellow Pine Sapling** (`potted_yellow_pine_sapling` also available).
+  </Accordion>
+  <Accordion title="Alpine Birch tree">
+    Alpine Birch grows significantly taller than a vanilla birch — 17–22 blocks (base 14 + up to 8 random) — with a custom `meadow:alpine_birch_foliage_placer` that produces long hanging-leaf curtains from a 7-block trunk height. Leaves use `meadow:alpine_birch_leaves`, which is registered as a `HangingLeavesBlock`.
+
+    Alpine Birch dominates the open-meadow tree selector (40 % draw chance) and appears at 15 % in the forest selector. The log type (`meadow:alpine_birch_log`) does not connect to the Pine wood set — use it as a decorative accent log.
+
+    Grow from an **Alpine Birch Sapling** (`potted_alpine_birch_sapling` available).
+  </Accordion>
+  <Accordion title="Fallen pine log">
+    Fallen pines generate as horizontal block columns of `meadow:pine_log` oriented along a random cardinal axis (north, south, east, or west). Each fallen log is 4–8 blocks long. A weighted second layer has a 25 % chance of placing a **Moss Carpet** on top of the log and a 75 % chance of leaving it bare. Placement requires solid ground (grass, dirt, or coarse dirt) beneath both ends of the log.
+
+    Fallen pines cannot be grown from saplings; they are world-generation-only features.
+  </Accordion>
+</AccordionGroup>
+
+## Terrain features
+
+The biome modification replaces surface blocks and adds rock formations that give the meadow its characteristic limestone ridge appearance.
+
+### Surface replacement
+
+Three noise-based ore-replacement passes fire at the surface level on every chunk:
+
+| Pass | Source block | Replacement block | Notes |
+|------|-------------|-------------------|-------|
+| `replace_grass_with_cobbled_limestone` | `minecraft:grass_block` | `meadow:cobbled_limestone` | Size 18, noise-driven count (ratio 72, factor 100) |
+| `replace_grass_with_mossy_cobbled_limestone` | exposed to water or moss | `meadow:mossy_cobbled_limestone` | Generated by the mossy boulder feature |
+| `replace_grass_with_coarse_dirt` | `minecraft:grass_block` | `minecraft:coarse_dirt` | Size 22, same noise settings as cobbled limestone |
+| `replace_stone_with_limestone` | `minecraft:stone` | `meadow:limestone` | Size 64, 100 attempts per chunk, full height range |
+
+The limestone replacement is intentionally large — vein size 64 with 100 attempts — so almost all exposed stone in the biome becomes Limestone, not vanilla Stone. This gives quarry-style builds a consistent source material.
+
+### Boulders and slabs
+
+<CardGroup cols={2}>
+  <Card title="Limestone boulder" icon="circle">
+    Clusters of `meadow:limestone` blocks generate at the surface using a 256-try random patch (spread 5 wide, 10 tall). Boulders appear on the edge of terrain drops, giving cliffs and ledges a rocky collar. Up to 128 placement attempts fire per chunk.
+  </Card>
+  <Card title="Limestone slab" icon="minus">
+    Flat `meadow:limestone_slab` outcrops generate as a simple block feature, adding thin rock shelves to the terrain.
+  </Card>
+</CardGroup>
+
+**Mossy Cobbled Limestone boulders** generate through a more complex selector: the default placement replaces Stone blocks adjacent to water, seagrass, or moss blocks with `meadow:mossy_cobbled_limestone`. A secondary pass then replaces some of those blocks with plain `meadow:limestone` where enough mossy blocks already surround a position. The result is a weathered, moss-streaked boulder cluster near streams and damp ground.
+
+## Ore generation
+
+All Alpine ores generate within the `minecraft:meadow` biome only. The ore variants use `meadow:limestone` as their host stone rather than `minecraft:stone`, so you need to dig into limestone deposits to find them.
+
+<AccordionGroup>
+  <Accordion title="Alpine Salt">
+    Salt is the only ore with two dedicated placed-feature passes:
+
+    - **Buried** (`ore_salt_buried`) — size 7, trapezoid height distribution from Y=0 to Y=192, 32 attempts per chunk. The `discard_chance_on_air_exposure: 0.5` setting means roughly half of all exposed salt ore blocks are culled during generation, making salt slightly rarer at visible cliff faces.
+    - **Upper** (`ore_salt_upper`) — size 7, uniform distribution from Y=136 to world top, 22 attempts per chunk. No air-exposure discard, so upper-layer salt is fully visible when terrain cuts into it.
+
+    Mine `meadow:alpine_salt_ore` (limestone-hosted, strength 3.0) to obtain **Alpine Salt**, the key ingredient in cheese-making recipes.
+  </Accordion>
+  <Accordion title="Limestone">
+    Limestone itself generates as an ore replacement feature: size 21, uniform distribution from Y=16 to Y=256, 10 attempts per chunk. This supplements the large `replace_stone_with_limestone` surface pass, ensuring limestone also appears at depth.
+  </Accordion>
+  <Accordion title="Alpine Coal, Iron, Copper, Lapis, Gold, Emerald, Diamond, and Redstone">
+    Eight Alpine ore variants are registered in `ObjectRegistry.java` (lines 56–63). Each is a `DropExperienceBlock` with strength 3.0–4.0 and `requiresCorrectToolForDrops`. They are registered into the standard Minecraft ore block tags (`coal_ores`, `iron_ores`, etc.) and appear in Alpine limestone veins rather than vanilla stone.
+
+    These ores do not have their own placed-feature JSON files in the worldgen data directory — they are injected via the ore tag system and biome modification, inheriting vanilla placement parameters adjusted for the limestone host stone.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  Because Alpine ores replace `meadow:limestone` instead of `minecraft:stone`, you should mine limestone-rich areas rather than digging straight down through regular stone. Follow limestone veins horizontally for the best ore density.
+</Note>
+
+## Small Fir
+
+Small Fir (`meadow:small_fir`) is a two-block-tall double plant registered as a `DoublePlantBlock`. It generates through its own random patch feature (12 tries, spread 6 wide, 2 tall) on grass, dirt, or coarse dirt blocks, making it one of the more sparsely placed ground plants in the biome. Small Fir does not have a potted variant but fits naturally alongside the larger tree species as understory vegetation.

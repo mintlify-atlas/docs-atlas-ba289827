@@ -1,0 +1,106 @@
+---
+title: 'Decorative Blocks: Lanterns, Stoves, Banners & More'
+description: 'Reference for every decorative block in Meadow: lanterns, firewood, milk cans, climbing ropes, planters, the tiled stove set, banners, stone furniture, and more.'
+keywords: ['oil lantern', 'firewood', 'milk can', 'climbing rope', 'tiled stove', 'meadow banner', 'decorations', 'meadow mod']
+---
+
+Meadow ships a wide range of decorative and ambient blocks that bring alpine life into your builds. From a flickering oil lantern on the wall to a proper tiled stove heating the living room, every block here adds atmosphere without a functional gameplay requirement — though several have useful side effects.
+
+## Lighting
+
+### Oil Lantern
+
+The `oil_lantern` block emits **light level 14**, placing it just below the maximum. It requires the correct tool to drop, has strength 3.5, and uses `noOcclusion` so light bleeds through naturally.
+
+<Tip>
+Place oil lanterns on walls or ceilings in stone or limestone rooms to avoid clashing with wood-based light sources.
+</Tip>
+
+## Fuel and fire
+
+### Firewood
+
+`firewood` is a `FirewoodBlock` with strength 2.0 / 3.0 and wood sounds. As a furnace fuel it burns for **2800 ticks** — the highest fuel value of any Meadow block. Craft a firewood block from logs and keep a stockpile near your smelting area.
+
+## Storage and display
+
+### Milk Can
+
+`milk_can` is a `MilkCanBlock` made of metal (metal sound, strength 0.8). It uses `noOcclusion` and `requiresCorrectToolForDrops`. Place it as a purely decorative item — it does not store items in-world.
+
+### Pine Cheese Rack
+
+`pine_cheese_rack` (`CheeseRackBlock`) can display cheese wheels. See the [Pine Wood](/blocks/pine-wood) page for the full pine furniture context.
+
+## Mobility and interaction
+
+### Climbing Rope
+
+`climbing_rope` is a `ClimbingRopeBlock` with `noCollission` set, meaning you pass through it freely. Attach it from a ceiling or loft edge to let you scale the rope like a ladder.
+
+### Doormat
+
+`doormat` is a `DoormatBlock` that behaves like a carpet block. Drop one at any entrance for a finishing touch.
+
+## Planters
+
+<CardGroup cols={3}>
+  <Card title="Wooden Flower Pot (Big)" icon="flower">
+    `wooden_flower_pot_big` — `FlowerPotBigBlock` based on oak planks. Insta-breaks. Accepts larger plant varieties.
+  </Card>
+  <Card title="Wooden Flower Pot (Small)" icon="flower-2">
+    `wooden_flower_pot_small` — `FlowerPotSmallBlock` based on oak planks. Insta-breaks. Fits smaller flowers and saplings.
+  </Card>
+  <Card title="Wooden Flower Box" icon="rows-3">
+    `wooden_flower_box` — `FlowerBoxBlock` based on oak planks. Insta-breaks. Mounts on walls to display flowers horizontally.
+  </Card>
+</CardGroup>
+
+## Camera
+
+`camera` is a `CameraBlock` using black wool properties. It is purely decorative — no functional photography system is attached.
+
+## Tiled Stove set
+
+The tiled stove is a multi-block decorative fireplace system. Each piece is a separate block ID so you can assemble different configurations.
+
+| Block | ID | Class | Notes |
+|---|---|---|---|
+| Stove Tiles | `stove_tiles` | `TiledStoveBlock` | Base structural tile, copies brick properties |
+| Stove Tiles Wood | `stove_tiles_wood` | `TiledStoveBlockFireplace` | Fireplace unit — emits **light level 13** when lit, receives random ticks |
+| Stove Tiles Lid | `stove_tiles_lid` | `TiledStoveBlockSmoker` | Smoker-variant lid, facing direction `UP`, copies smoker properties |
+| Stove Tiles Bench | `stove_tiles_bench` | `TiledStoveBlockBench` | Seat that extends along the side of the stove |
+
+<Note>
+`stove_tiles_wood` uses `lightLevel(s -> s.getValue(TiledStoveBlock.LIT) ? 13 : 0)`, so the light only activates when the block's `LIT` state is `true`. Light it with flint and steel as you would a campfire.
+</Note>
+
+<Tip>
+Arrange all four pieces together — place `stove_tiles` as the corner column, `stove_tiles_wood` as the firebox opening, `stove_tiles_lid` on top, and `stove_tiles_bench` along the side — for a traditional alpine tiled stove look.
+</Tip>
+
+## Stone furniture
+
+| Block | ID | Notes |
+|---|---|---|
+| Stone Table | `stone_table` | Strength 4.0, no occlusion, stone sound |
+| Stone Bench | `stone_bench` | Strength 4.0, stone sound |
+
+These share the same `TableBlock` / `BenchBlock` implementations as all other Meadow furniture. See [Limestone](/blocks/limestone) for pairing ideas.
+
+## Completionist Banner
+
+The Meadow Banner is a collector's trophy unlocked by completing Meadow's content.
+
+<CardGroup cols={2}>
+  <Card title="Meadow Banner" icon="flag">
+    `meadow_banner` — Floor-standing `CompletionistBannerBlock`. Strength 1.0, bass note block instrument, no collision, wood sound.
+  </Card>
+  <Card title="Meadow Wall Banner" icon="flag">
+    `meadow_wall_banner` — Wall-mounted `CompletionistWallBannerBlock`. Same properties as the standing form. Registered without a separate item — obtained via the standing banner item.
+  </Card>
+</CardGroup>
+
+<Note>
+The Meadow Banner has no collision, so players and mobs walk through it freely. Place it in a display room where it won't obstruct movement.
+</Note>

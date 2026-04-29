@@ -1,0 +1,101 @@
+{
+  "projectType": "general",
+  "projectName": "Meadow",
+  "projectDescription": "A Minecraft mod for Fabric and NeoForge that overhauls the meadow biome with two new sub-biomes, Alpine flora, custom animals, a full Pine wood set, and a complete cheese-crafting system inspired by Alpine life.",
+  "theme": "almond",
+  "primaryColor": "#e0b45f",
+  "lightColor": "#89540f",
+  "darkColor": "#e6dbc4",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting Started",
+        "pages": [
+          "introduction",
+          "installation"
+        ]
+      },
+      {
+        "group": "The Meadow Biome",
+        "pages": [
+          "biomes/overview",
+          "biomes/flora-and-terrain"
+        ]
+      },
+      {
+        "group": "Animals & Milking",
+        "pages": [
+          "animals/wooly-cow",
+          "animals/water-buffalo"
+        ]
+      },
+      {
+        "group": "Cheese Crafting",
+        "pages": [
+          "cheese/cheese-form",
+          "cheese/cheese-varieties",
+          "cheese/cooking-cauldron",
+          "cheese/fondue"
+        ]
+      },
+      {
+        "group": "Blocks & Items",
+        "pages": [
+          "blocks/pine-wood",
+          "blocks/limestone",
+          "blocks/decorations",
+          "blocks/felted-wool-and-beds",
+          "items/tools",
+          "items/fur-armor"
+        ]
+      },
+      {
+        "group": "Crafting Stations",
+        "pages": [
+          "stations/woodcutter",
+          "stations/cooking-frame",
+          "stations/felting-needle"
+        ]
+      },
+      {
+        "group": "World Generation",
+        "pages": [
+          "worldgen/structures",
+          "worldgen/ores"
+        ]
+      },
+      {
+        "group": "Compatibility & FAQ",
+        "pages": [
+          "compatibility",
+          "faq"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Two new meadow sub-biomes with Alpine terrain, limestone boulders, and custom flora",
+    "Full cheese-crafting pipeline: milk cows → Cheese Form → aged cheese wheels",
+    "Water Buffalo and Wooly Cow variants (Highland, Umbra, Warped) with milking mechanics",
+    "Complete Pine wood set including furniture (chairs, tables, sofas, wardrobes, dressers)",
+    "Cooking Cauldron and Fondue Pot for Alpine-inspired meals",
+    "Seven felted wool variants (Rustic, Linen, Jacquard, Plaid, Chambray, Tweed, Warped) with matching beds",
+    "Woodcutter station for efficient log-to-plank processing",
+    "Alpine flora: Enzian, Alpine Poppy, Delphinium, Saxifrage, Eriophorum, Fire Lily",
+    "Limestone ore blocks with multiple decorative variants",
+    "Fur armor set crafted from felted wool",
+    "Watering Can tool to accelerate crop growth",
+    "Felting Needle to craft custom felted wool from sheared animal wool"
+  ],
+  "publicApiSurface": [
+    "CheeseFormRecipe — custom recipe type for the Cheese Form block",
+    "CookingCauldronRecipe — custom recipe type with fluid amount and crafting duration",
+    "WoodcuttingRecipe — custom recipe type for the Woodcutter block",
+    "FeltingRecipe — custom recipe type for the Felting Needle",
+    "WoolyCowVariant (HIGHLAND, UMBRA, WARPED) — enum for Wooly Cow variants",
+    "ObjectRegistry — all registered blocks and items under the meadow namespace",
+    "EntityTypeRegistry — WaterBuffalo and WoolyCow entity types",
+    "TagRegistry — biome tags: IS_MEADOW, SPAWNS_UMBRA_COW, SPAWNS_WARPED_COW",
+    "RecipeRegistry — CHEESE, COOKING, WOODCUTTING, FELTING recipe types"
+  ]
+}

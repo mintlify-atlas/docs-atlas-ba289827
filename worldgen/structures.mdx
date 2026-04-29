@@ -1,0 +1,89 @@
+---
+title: 'Meadow Structures: Chalets, Chapels, and Camps'
+description: 'Discover the five handcrafted structures that generate across Meadow biomes, from cozy mountain chalets to ancient stone monuments.'
+keywords: ['meadow', 'structures', 'chalet', 'chapel', 'logging camp', 'monument', 'observation post', 'world generation']
+---
+
+As you explore Meadow biomes, you will encounter five distinct handcrafted structures scattered across alpine meadows and highland terrain. Each one tells a story of mountain life — a cozy chalet for shelter, a quiet chapel for worship, a busy logging camp for industry, an ancient stone monument, and a weathered observation post overlooking the landscape. This page documents where each structure spawns, how frequently you can expect to find it, and what you will discover inside.
+
+<Note>
+**Changelog — version 1.4.5:** All Meadow structures were fully rebuilt in this release. This resolves the longstanding `meadow:bench - unknown property` error that affected earlier versions. If you are upgrading from an older world, structures in already-generated chunks will not update automatically; explore new chunks to encounter the rebuilt versions.
+</Note>
+
+## Overview
+
+All five structures use Minecraft's jigsaw system and are placed on the world surface (`WORLD_SURFACE_WG` heightmap). Each has a single template pool containing one rigid piece — meaning you always see the full, hand-built structure with no randomised extensions.
+
+| Structure | Spacing | Separation | Terrain adaptation | Villager spawns |
+|---|---|---|---|---|
+| Chalet | 49 chunks | 22 chunks | `beard_thin` | No |
+| Chapel | 74 chunks | 27 chunks | `beard_thin` | No |
+| Logging camp | 30 chunks | 28 chunks | `beard_box` | 1–4 villagers |
+| Monument | 20 chunks | 10 chunks | `beard_box` | 1–4 villagers |
+| Observation post | 33 chunks | 17 chunks | `beard_thin` | 1–4 villagers |
+
+**Spacing** is the average chunk distance between placements; **separation** is the minimum guaranteed gap. A larger gap between spacing and separation means more predictable clustering. The chapel is the rarest structure (spacing 74), while the monument is the most common (spacing 20).
+
+---
+
+## Structures
+
+<CardGroup cols={2}>
+  <Card title="Chalet" icon="house">
+    A mountain dwelling built for shelter against the alpine cold. The chalet uses `beard_thin` terrain adaptation, so the ground blends smoothly beneath its foundations. It does not override creature spawns, making it a quiet retreat rather than a populated settlement.
+
+    **Spawn tag:** `#meadow:has_structure/chalet`
+  </Card>
+  <Card title="Chapel" icon="church">
+    The rarest structure in Meadow, the chapel is a small place of worship tucked away in the highlands. Its wide spacing (74 chunks average) means you may travel a considerable distance before finding one. Like the chalet, it uses `beard_thin` adaptation and spawns no villagers.
+
+    **Spawn tag:** `#meadow:has_structure/chapel`
+  </Card>
+  <Card title="Logging camp" icon="trees">
+    An active settlement where 1–4 villagers spawn inside the structure bounds. The logging camp uses `beard_box` terrain adaptation, giving its flat floor a clean, squared-off foundation. Its tight spacing-to-separation ratio (30 / 28) means placements are very evenly distributed.
+
+    **Spawn tag:** `#meadow:has_structure/logging_camp`
+  </Card>
+  <Card title="Monument" icon="landmark">
+    The most common structure in Meadow (spacing 20, separation 10), the monument is an ancient stone landmark built from Meadow's limestone blocks. Villagers (1–4) spawn within its bounds. Its `beard_box` adaptation keeps the base level and well-defined.
+
+    **Spawn tag:** `#meadow:has_structure/monument`
+  </Card>
+</CardGroup>
+
+<Card title="Observation post" icon="binoculars">
+  A tall outpost positioned to survey the surrounding terrain. The observation post uses `beard_thin` adaptation and supports 1–4 villager spawns within its walls. With spacing 33 and separation 17, it appears moderately often compared to the other structures.
+
+  **Spawn tag:** `#meadow:has_structure/observation_post`
+</Card>
+
+---
+
+## Locating structures
+
+Use the `/locate` command to find the nearest instance of any Meadow structure from your current position.
+
+```text
+/locate structure meadow:chalet
+/locate structure meadow:chapel
+/locate structure meadow:logging_camp
+/locate structure meadow:monument
+/locate structure meadow:observation_post
+```
+
+<Tip>
+If the command returns no result, you may be outside a biome tagged for that structure. Try moving further into a Meadow biome and running the command again.
+</Tip>
+
+The game returns the coordinates of the nearest structure origin. Because all structures project to the world surface, you can travel at Y=64 or above without risk of missing them underground.
+
+---
+
+## Terrain adaptation
+
+Meadow structures use one of two terrain adaptation modes:
+
+- **`beard_thin`** — smoothly tapers the terrain around the structure's base, producing a gentle slope that blends into the landscape. Used by the chalet, chapel, and observation post.
+- **`beard_box`** — creates a flat, box-shaped foundation beneath the structure. Used by the logging camp and monument, giving them a deliberate, constructed appearance.
+
+Neither mode fills in floating sections; if a structure spawns on a slope, parts of the underside may be exposed. This is by design and matches the rustic alpine aesthetic of the mod.

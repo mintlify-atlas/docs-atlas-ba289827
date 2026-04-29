@@ -1,0 +1,107 @@
+---
+title: 'Woodcutter: Process Logs into Planks and More'
+description: 'Convert any log into planks, slabs, stairs, doors, and more with far less waste than a crafting table. Supports all vanilla wood types and Meadow pine.'
+keywords: ['meadow', 'woodcutter', 'woodcutting', 'pine', 'wood', 'crafting station']
+---
+
+The Woodcutter is Meadow's wood-dedicated counterpart to vanilla's Stonecutter. Place one log or plank in the input slot, then pick any unlocked output from the scrollable recipe panel — slabs, stairs, doors, fences, and more — without touching your crafting table. Because each recipe is processed individually, you waste far less material than the standard 2×2 or 3×3 recipes require. The block faces the direction opposite to where you stand when you place it, just like a vanilla furnace.
+
+## Crafting the Woodcutter
+
+You craft the Woodcutter at a crafting table using an iron axe and any log.
+
+```json woodcutter.json
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "O"
+  ],
+  "key": {
+    "#": { "item": "minecraft:iron_axe" },
+    "O": { "tag": "minecraft:logs" }
+  },
+  "result": { "id": "meadow:woodcutter", "count": 1 }
+}
+```
+
+<Note>
+  The iron axe is consumed during crafting. Any log from the `minecraft:logs` tag works as the base — oak, spruce, pine, and all others.
+</Note>
+
+## How to use
+
+<Steps>
+  <Step title="Place the Woodcutter">
+    Set the block down on any solid surface. It faces toward you automatically, so orient yourself before placing to get the look you want.
+  </Step>
+  <Step title="Open the GUI">
+    Right-click the block to open the Woodcutter interface. The left side holds your single input slot; the right panel shows all recipes that match whatever you put in.
+  </Step>
+  <Step title="Insert your material">
+    Drop a log, stripped log, wood block, or plank into the input slot. The recipe panel immediately populates with every item you can produce from that input.
+  </Step>
+  <Step title="Select an output">
+    Click the icon for the item you want. The result appears in the output slot. Shift-click to move it directly to your inventory.
+  </Step>
+</Steps>
+
+<Tip>
+  The GUI supports scrolling — if more than 12 recipes are available for your input, drag the scrollbar on the right side of the recipe panel or use your mouse wheel to reveal the rest.
+</Tip>
+
+## Recipe type
+
+All Woodcutter recipes use the custom `meadow:woodcutting` recipe type. The JSON format takes a single tagged or itemised input and produces a counted output stack:
+
+```json pine_planks_woodcutter.json
+{
+  "type": "meadow:woodcutting",
+  "inputItem": { "tag": "meadow:pine_logs" },
+  "outputItem": { "count": 4, "id": "meadow:pine_planks" }
+}
+```
+
+## Efficiency vs. the crafting table
+
+The Woodcutter yields more usable pieces per log than the crafting table for most shapes. A single pine log produces:
+
+| Output | Woodcutter yield | Crafting table yield |
+|--------|-----------------|----------------------|
+| Planks | 4 | 4 |
+| Slabs  | 9 | 8 (via 3 planks → 6 slabs) |
+| Stairs | 4 | 4 (via 6 planks → 4 stairs) |
+
+Stairs and slabs in particular save material because the Woodcutter processes directly from the log rather than requiring an intermediate plank step.
+
+## Pine wood integration
+
+The Woodcutter has the deepest support for Meadow's pine wood set. From a single pine log (any member of the `meadow:pine_logs` tag) you can cut:
+
+<CardGroup cols={3}>
+  <Card title="Structural" icon="box">
+    Pine planks, pine slab, pine stairs, pine beam
+  </Card>
+  <Card title="Doors & gates" icon="door-open">
+    Pine door, pine trapdoor, pine fence, pine fence gate
+  </Card>
+  <Card title="Decorative" icon="layers">
+    Pine railing, pine button, pine pressure plate
+  </Card>
+</CardGroup>
+
+All vanilla wood types (oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, crimson, warped) also have full woodcutting recipe sets covering planks, slabs, stairs, doors, trapdoors, fences, fence gates, signs, buttons, and pressure plates.
+
+## JEI / REI integration
+
+The Woodcutter registers a dedicated `WoodCutterCategory` visible in JEI and REI. Look up any plank, slab, or stairs item to see which logs produce it via the Woodcutter, or look up a log to see every item you can cut from it.
+
+## Block properties
+
+| Property | Value |
+|----------|-------|
+| Hardness | 3.5 |
+| Requires correct tool | Yes (axe) |
+| Sound type | Wood |
+| Facing | Horizontal (rotates on placement) |
+| Recipe type | `meadow:woodcutting` |

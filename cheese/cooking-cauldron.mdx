@@ -1,0 +1,227 @@
+---
+title: "Cooking Cauldron: Multi-Ingredient Pot Cooking"
+description: "The Cooking Cauldron (block ID: cookpot) holds up to six ingredients plus a fluid input. Place it over a heat source, add water and ingredients, and cook."
+keywords: ["cooking cauldron", "cookpot", "cooking frame", "meadow recipes", "cauldron crafting", "rennet recipe"]
+---
+
+The Cooking Cauldron is a metal pot that cooks multi-ingredient recipes requiring water. Unlike a Furnace, it accepts up to six ingredient items at once and consumes a measured fluid amount per recipe rather than fuel. It produces custom particles — rising soup bubbles and steam — and plays a boiling sound while active. Most cheese-related ingredients, including Rennet itself, begin their life in this block.
+
+## Crafting the Cooking Cauldron
+
+Craft the Cauldron at a Crafting Table with copper and iron ingots in a shaped pattern:
+
+```
+III
+B B
+BBB
+```
+
+| Symbol | Item |
+|--------|------|
+| `I` | Copper Ingot |
+| `B` | Iron Ingot |
+
+## How to use it
+
+<Steps>
+  <Step title="Place the Cauldron over a heat source">
+    The Cauldron requires a block tagged `#meadow:allows_cooking` directly below it. Campfires, fire, and magma blocks all qualify. Alternatively, craft a **Cooking Frame** and place the Cauldron on top of it — the Frame provides a built-in campfire and emits light level 13.
+
+    <Note>
+      The **Cooking Frame** is a two-block-tall structure crafted from sticks, iron ingots, and a Campfire. Placing it automatically positions the Cooking Pot on top. It emits light level 13 and is the cleaner indoor option for a kitchen build.
+    </Note>
+  </Step>
+  <Step title="Add water via the fluid input slot">
+    Open the Cauldron GUI and place a water container in the dedicated **fluid input slot** (slot index 7). The Cauldron tracks an internal fluid level from 0 to 100:
+
+    - Items tagged `#meadow:small_water_fill` add **25** units.
+    - Items tagged `#meadow:large_water_fill` add **50** units.
+
+    Water Buckets and similar items are consumed and their container (e.g., empty bucket) is returned as a crafting remainder.
+  </Step>
+  <Step title="Add ingredients to the ingredient slots">
+    Place up to six items in the ingredient slots (indices 1–6). The Cauldron checks them against all `meadow:cooking` recipes in any order — you do not need to arrange them in a specific layout.
+  </Step>
+  <Step title="Wait for cooking to complete">
+    Once a valid recipe is matched and the fluid level meets the recipe's `fluid_amount`, the Cauldron begins counting ticks. The `crafting_duration` field in each recipe is in seconds; internally, the block multiplies it by 20 to get ticks. The block state moves through four stages:
+
+    | Stage | Condition | Visual |
+    |-------|-----------|--------|
+    | `normal` | Not heated | No particles |
+    | `warm` | Heated, no active recipe | Light smoke |
+    | `cooking` | Actively processing | Soup-bubble and steam particles, boiling sound |
+    | `filled` | Recipe complete, output ready | Steam particles |
+  </Step>
+  <Step title="Collect the result">
+    When cooking finishes, the result item appears in the **output slot** (index 0). Remove it to reset the Cauldron. Ingredients are consumed one at a time; crafting-remainder items (like empty buckets) are returned to a free ingredient slot or dropped into the world if all slots are full.
+  </Step>
+</Steps>
+
+## Recipe format
+
+The `meadow:cooking` recipe type uses four fields:
+
+```json
+{
+  "type": "meadow:cooking",
+  "ingredients": [
+    { "item": "meadow:raw_buffalo_meat" },
+    { "tag": "c:salts" },
+    { "tag": "c:cheese" }
+  ],
+  "fluid_amount": 2,
+  "crafting_duration": 120,
+  "result": {
+    "id": "meadow:sausage_with_cheese",
+    "count": 2
+  }
+}
+```
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `ingredients` | Ingredient list | — | One entry per required item. Order does not matter. Maximum six items. |
+| `result` | ItemStack | — | The output item and count. |
+| `fluid_amount` | int | `0` | Units of water consumed from the Cauldron's internal tank (0–100). |
+| `crafting_duration` | int | `10` | Cooking time in **seconds** (multiplied by 20 internally to get ticks). |
+
+## Example recipes
+
+### Rennet
+
+Rennet is the catalyst for every cheese-form recipe. Brew it first.
+
+```json
+{
+  "type": "meadow:cooking",
+  "ingredients": [
+    { "tag": "c:eggs" },
+    { "tag": "c:salts" },
+    { "item": "minecraft:glass_bottle" }
+  ],
+  "fluid_amount": 25,
+  "crafting_duration": 60,
+  "result": { "id": "meadow:rennet", "count": 2 }
+}
+```
+
+Requires an egg, Alpine Salt (or any `c:salts` item), and a Glass Bottle with 25 fluid units. Cooks in 60 seconds and yields 2 Rennet. The Glass Bottle is returned per item as a crafting remainder.
+
+### Sausage with Cheese
+
+```json
+{
+  "type": "meadow:cooking",
+  "ingredients": [
+    { "item": "meadow:raw_buffalo_meat" },
+    { "tag": "c:salts" },
+    { "tag": "c:cheese" }
+  ],
+  "fluid_amount": 2,
+  "crafting_duration": 120,
+  "result": { "id": "meadow:sausage_with_cheese", "count": 2 }
+}
+```
+
+Cooks in 120 seconds and yields 2 Sausage with Cheese (nutrition 8, saturation 0.9).
+
+### Cooked Buffalo Meat
+
+```json
+{
+  "type": "meadow:cooking",
+  "ingredients": [
+    { "item": "meadow:raw_buffalo_meat" },
+    { "tag": "c:salts" }
+  ],
+  "fluid_amount": 10,
+  "crafting_duration": 40,
+  "result": { "id": "meadow:cooked_buffalo_meat", "count": 4 }
+}
+```
+
+A fast recipe that turns 1 raw buffalo meat and salt into 4 cooked portions in 40 seconds.
+
+### Roasted Buffalo Ham
+
+```json
+{
+  "type": "meadow:cooking",
+  "ingredients": [
+    { "item": "meadow:raw_buffalo_meat" },
+    { "item": "meadow:raw_buffalo_meat" },
+    { "item": "meadow:raw_buffalo_meat" },
+    { "tag": "c:salts" },
+    { "item": "minecraft:potato" },
+    { "item": "minecraft:carrot" }
+  ],
+  "fluid_amount": 5,
+  "crafting_duration": 40,
+  "result": { "id": "meadow:roasted_buffalo_ham", "count": 2 }
+}
+```
+
+Uses three buffalo meat, salt, potato, and carrot — filling all six ingredient slots. Yields 2 Roasted Buffalo Ham blocks (nutrition 8, saturation 0.9, grants Regeneration II).
+
+### Rabbit Stew (cheese variant)
+
+```json
+{
+  "type": "meadow:cooking",
+  "ingredients": [
+    { "item": "minecraft:baked_potato" },
+    { "item": "minecraft:cooked_rabbit" },
+    { "item": "minecraft:bowl" },
+    { "item": "minecraft:carrot" },
+    { "tag": "c:cheese" }
+  ],
+  "fluid_amount": 20,
+  "crafting_duration": 80,
+  "result": { "id": "minecraft:rabbit_stew", "count": 6 }
+}
+```
+
+A high-yield batch recipe — 5 ingredients produce 6 bowls of Rabbit Stew in 80 seconds.
+
+## Full recipe list
+
+| Output | Key ingredients | Fluid | Duration |
+|--------|----------------|-------|----------|
+| Rennet ×2 | Egg, salt, glass bottle | 25 | 60 s |
+| Sausage with Cheese ×2 | Raw buffalo meat, salt, cheese | 2 | 120 s |
+| Cooked Buffalo Meat ×4 | Raw buffalo meat, salt | 10 | 40 s |
+| Roasted Buffalo Ham ×2 | 3× raw buffalo meat, salt, potato, carrot | 5 | 40 s |
+| Rabbit Stew ×6 | Baked potato, cooked rabbit, bowl, carrot, cheese | 20 | 80 s |
+| Grain Milk Bucket | 3× wheat, wooden bucket | 20 | 100 s |
+| Amethyst Milk Bucket | Amethyst cluster, salt, any milk | 2 | 30 s |
+| Alpine Salt ×4 | Limestone | 50 | 150 s |
+| Alpine Salt ×2 | Calcite | 50 | 120 s |
+| Baked Potato ×4 | Potato, salt | 10 | 30 s |
+| Leather ×2 | 6× rotten flesh | 30 | 60 s |
+| Beetroot Soup | (see recipe file) | — | — |
+
+<Tip>
+  The Cooking Cauldron holds up to 100 units of water. Pre-fill it with two large-fill containers (50 + 50) before starting a long cooking session to avoid interruptions.
+</Tip>
+
+## Cooking Frame
+
+The Cooking Frame is a companion block that acts as a pre-built heat source for the Cauldron. Craft it from sticks, iron ingots, and a Campfire:
+
+```
+/B/
+/B/
+/C/
+```
+
+| Symbol | Item |
+|--------|------|
+| `/` | Stick |
+| `B` | Iron Ingot |
+| `C` | Campfire |
+
+Placing a Cooking Frame produces a two-block-tall structure. The top block counts as the Cauldron's heat source, so placing a Cooking Cauldron on top of the Frame immediately activates it. The Frame emits **light level 13**, making it a practical kitchen centerpiece that also lights the area.
+
+<Note>
+  The `isBeingBurned()` method in `CookingCauldronBlockEntity` explicitly checks whether the block below is in the `ALLOWS_COOKING` tag. The Cooking Frame satisfies this tag out of the box.
+</Note>

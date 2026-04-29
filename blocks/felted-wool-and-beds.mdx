@@ -1,0 +1,65 @@
+---
+title: 'Felted Wool Variants, Carpets, and Custom Beds'
+description: 'Seven felted wool variants with matching carpet and bed blocks, plus the Straw Bed. Covers the Wooly Cow connection and Pine Sofa color matching in the Meadow mod.'
+keywords: ['felted wool', 'meadow beds', 'rustic wool', 'linen', 'jacquard', 'plaid', 'chambray', 'tweed', 'warped wool', 'straw bed', 'meadow mod']
+---
+
+Meadow replaces vanilla wool with a richer felt-based system. You use the **Felting Needle** to process raw wool from your herd into seven named felted variants, each with a matching carpet and a custom `MeadowBedBlock`. All variants also colour-match the upholstery on the [Pine Sofa](/blocks/pine-wood).
+
+## How to make felted wool
+
+Use the **Felting Needle** item on raw wool to produce the felted wool blocks listed below. See the [Felting Needle](/stations/felting-needle) page for needle durability and usage details.
+
+<Note>
+The Felting Needle has 128 durability. Each use consumes one point, so a single needle felts up to 128 wool blocks before breaking.
+</Note>
+
+## Wool variants
+
+Seven distinct felted wool blocks are available. Each variant has a full-block wool form, a thin carpet form, and a placeable bed.
+
+| Variant | Wool ID | Carpet ID | Bed ID |
+|---|---|---|---|
+| Rustic | `rustic_wool` | `rustic_carpet` | `rustic_bed` |
+| Linen | `linen` | `linen_carpet` | `linen_bed` |
+| Jacquard | `jacquard_wool` | `jacquard_carpet` | `jacquard_bed` |
+| Plaid | `plaid_wool` | `plaid_carpet` | `plaid_bed` |
+| Chambray | `chambray_wool` | `chambray_carpet` | `chambray_bed` |
+| Tweed | `tweed_wool` | `tweed_carpet` | `tweed_bed` |
+| Warped | `warped_wool` | `warped_carpet` | `warped_bed` |
+
+All bed blocks use `MeadowBedBlock` with a strength of 0.2, no occlusion, and wood sound — the same behaviour as vanilla beds.
+
+All wool blocks copy properties from `Blocks.BLACK_WOOL` and all carpet blocks copy from `Blocks.BLACK_CARPET`, which means they share the same flammability and blast resistance.
+
+## Straw Bed
+
+`straw_bed` is an additional bed option that does not belong to any felted wool variant. It uses the same `MeadowBedBlock` implementation with identical strength and sound properties. Craft it from wheat or hay for a rustic farmstead aesthetic.
+
+## Wooly Cow connection
+
+The felted wool variants are tied to the three Wooly Cow subspecies. Each cow drops the wool you need for a particular colour family.
+
+| Wooly Cow variant | Spawn egg | Produces wool for |
+|---|---|---|
+| Highland Wooly Cow | `highland_wooly_cow_spawn_egg` | Rustic |
+| Umbra Wooly Cow | `umbra_wooly_cow_spawn_egg` | Chambray |
+| Warped Wooly Cow | `warped_wooly_cow_spawn_egg` | Warped |
+
+<Tip>
+Breed multiple Wooly Cow variants to maintain a steady supply of all three primary colours. Combine them on the workbench or stonecutter for the remaining four variants.
+</Tip>
+
+## Pine Sofa colour matching
+
+Every felted wool variant has a matching [Pine Sofa](/blocks/pine-wood) upholstery colour. If you furnish a room with a specific wool palette, use the corresponding sofa variant to keep the colour scheme consistent.
+
+| Wool variant | Matching sofa ID |
+|---|---|
+| Rustic | `pine_sofa_rustic` |
+| Linen | `pine_sofa_linen` |
+| Jacquard | `pine_sofa_jacquard` |
+| Plaid | `pine_sofa_plaid` |
+| Chambray | `pine_sofa_chambray` |
+| Tweed | `pine_sofa_tweed` |
+| Warped | `pine_sofa_warped` |

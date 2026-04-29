@@ -1,0 +1,92 @@
+---
+title: 'Cooking Frame: 2-Block Stand for the Cooking Cauldron'
+description: 'A 2-block-tall wooden stand that houses the Cooking Cauldron. Place it on solid ground and right-click to open the cooking interface immediately.'
+keywords: ['meadow', 'cooking frame', 'cooking cauldron', 'cookpot', 'multiblock', 'crafting station']
+---
+
+The Cooking Frame is the physical stand that holds Meadow's Cooking Cauldron. It occupies two blocks of vertical space — a lower post assembly and an upper pot cradle — and spawns a `CookingCauldronBlockEntity` automatically when you place it. You never need to place the pot separately: the moment the frame goes down, the cooking interface is ready to use. It emits lava particles and campfire crackling sounds from the lower half, and soup bubble and steam particles from the upper half while active.
+
+## Crafting the Cooking Frame
+
+You craft the Cooking Frame at a crafting table from sticks, iron ingots, and a campfire.
+
+```json cooking_frame.json
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "/B/",
+    "/B/",
+    "/C/"
+  ],
+  "key": {
+    "/": { "item": "minecraft:stick" },
+    "B": { "item": "minecraft:iron_ingot" },
+    "C": { "item": "minecraft:campfire" }
+  },
+  "result": { "id": "meadow:cooking_frame", "count": 1 }
+}
+```
+
+## How to place it
+
+<Steps>
+  <Step title="Clear two vertical blocks">
+    The Cooking Frame requires the block at your target position and the block directly above it to be air (or replaceable). It cannot be placed against a ceiling with less than two blocks of headroom.
+  </Step>
+  <Step title="Place the frame">
+    Right-click the ground with the Cooking Frame item. The lower half places at the clicked position; the upper half fills the block above it automatically. The frame faces away from you on placement.
+  </Step>
+  <Step title="Open the cooking interface">
+    Right-click either half of the placed frame to open the Cooking Cauldron GUI. The block entity lives in the lower half, so interactions on the upper half redirect to the lower half internally.
+  </Step>
+</Steps>
+
+<Warning>
+  Since version 1.4.5, the Cooking Frame is a proper 2-block-tall block. If you have frames from before that update, you may need to break and replace them for them to function correctly.
+</Warning>
+
+## The Cooking Frame vs. the Cooking Cauldron
+
+These two names refer to different parts of the same structure:
+
+<CardGroup cols={2}>
+  <Card title="Cooking Frame" icon="frame">
+    The decorative iron-and-wood stand. This is the placeable block item (`meadow:cooking_frame`). It defines the hitbox, facing, and particle effects.
+  </Card>
+  <Card title="Cooking Cauldron" icon="flame">
+    The functional pot that sits in the upper cradle. This is the block entity (`CookingCauldronBlockEntity`) created automatically in the lower half when the frame is placed. It holds the inventory and runs the cooking logic.
+  </Card>
+</CardGroup>
+
+<Note>
+  Breaking either half of the Cooking Frame drops the frame item and spills any ingredients still inside the cauldron onto the ground. You do not lose your in-progress recipe items.
+</Note>
+
+## Block properties
+
+| Property | Value |
+|----------|-------|
+| Hardness | 3.5 |
+| Requires correct tool | Yes (axe) |
+| Sound type | Wood |
+| Light level | 13 (always on when placed) |
+| Structure | 2-block-tall (LOWER + UPPER halves) |
+| Block entity | `CookingCauldronBlockEntity` (lower half only) |
+| Facing | Horizontal (rotates on placement) |
+
+## Particle and sound effects
+
+The frame plays ambient effects on both halves independently:
+
+<CardGroup cols={2}>
+  <Card title="Lower half" icon="fire">
+    Lava particles at random intervals; campfire crackling sounds at roughly a 10% chance each tick cycle.
+  </Card>
+  <Card title="Upper half" icon="wind">
+    Soup bubble particles cluster around the pot; steam particles rise above it; a gentle boiling sound plays at low volume.
+  </Card>
+</CardGroup>
+
+## Removal and drops
+
+When you break the Cooking Frame, both halves are removed together. The block entity calls `dropContents()` before removal, so any items loaded into the cauldron scatter as item entities at the break position rather than disappearing. The frame item itself drops normally subject to the block's loot table.

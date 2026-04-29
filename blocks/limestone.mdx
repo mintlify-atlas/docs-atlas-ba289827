@@ -1,0 +1,104 @@
+---
+title: 'Limestone Building Blocks, Variants, and Glass Windows'
+description: 'All limestone building blocks, cobbled and brick variants, mossy and cracked forms, wall blocks, stone furniture, and artisan and ornate glass windows from the Meadow mod.'
+keywords: ['limestone', 'limestone bricks', 'cobbled limestone', 'artisan glass', 'ornate glass', 'alpine terrain', 'meadow mod']
+---
+
+Limestone is Meadow's primary stone material, sourced from alpine terrain. You can process the raw stone into eight distinct finishes — from rough cobble to smooth polished slabs — and combine it with hand-crafted glass windows to dress up any mountain build.
+
+## Obtaining limestone
+
+Mine `limestone` blocks found naturally in alpine terrain. Smelt or craft limestone into the variants described below using standard stone-working recipes.
+
+<Note>
+Limestone shares its breaking properties with vanilla `STONE`, requiring the correct tool to drop. Strength is copied directly from `Blocks.STONE`.
+</Note>
+
+## Block variants
+
+Each variant carries the same tool requirements as its vanilla stone equivalent.
+
+| Variant | ID | Vanilla equivalent |
+|---|---|---|
+| Limestone | `limestone` | Stone |
+| Cobbled Limestone | `cobbled_limestone` | Cobblestone |
+| Limestone Bricks | `limestone_bricks` | Stone Bricks |
+| Mossy Cobbled Limestone | `mossy_cobbled_limestone` | Mossy Cobblestone |
+| Mossy Limestone Bricks | `mossy_limestone_bricks` | Mossy Stone Bricks |
+| Cracked Limestone Bricks | `cracked_limestone_bricks` | Cracked Stone Bricks |
+| Chiseled Limestone | `chiseled_limestone` | Chiseled Stone Bricks |
+| Polished Limestone | `polished_limestone` | Polished Andesite |
+
+## Stairs, slabs, and walls
+
+Most variants have matching stair, slab, and wall forms. Use these to trim archways, build parapet walls, or add varied floor textures.
+
+<AccordionGroup>
+  <Accordion title="Stairs">
+    | Block | ID |
+    |---|---|
+    | Limestone Stairs | `limestone_stairs` |
+    | Cobbled Limestone Stairs | `cobbled_limestone_stairs` |
+    | Limestone Brick Stairs | `limestone_brick_stairs` |
+    | Mossy Cobbled Limestone Stairs | `mossy_cobbled_limestone_stairs` |
+    | Mossy Limestone Brick Stairs | `mossy_limestone_brick_stairs` |
+  </Accordion>
+  <Accordion title="Slabs">
+    | Block | ID |
+    |---|---|
+    | Limestone Slab | `limestone_slab` |
+    | Cobbled Limestone Slab | `cobbled_limestone_slab` |
+    | Limestone Brick Slab | `limestone_brick_slab` |
+    | Mossy Cobbled Limestone Slab | `mossy_cobbled_limestone_slab` |
+    | Mossy Limestone Brick Slab | `mossy_limestone_brick_slab` |
+  </Accordion>
+  <Accordion title="Walls">
+    | Block | ID |
+    |---|---|
+    | Limestone Wall | `limestone_wall` |
+    | Cobbled Limestone Wall | `cobbled_limestone_wall` |
+    | Limestone Brick Wall | `limestone_brick_wall` |
+    | Mossy Cobbled Limestone Wall | `mossy_cobbled_limestone_wall` |
+    | Mossy Limestone Brick Wall | `mossy_limestone_brick_wall` |
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+Cracked Limestone Bricks and Chiseled Limestone have no matching stair, slab, or wall — use them as accent blocks within a Limestone Bricks structure.
+</Tip>
+
+## Stone furniture
+
+Two stone furniture pieces are built on the limestone aesthetic and use the shared `TableBlock` / `BenchBlock` implementations.
+
+<CardGroup cols={2}>
+  <Card title="Stone Table" icon="table">
+    `stone_table` — `TableBlock` with stone sound, no occlusion, and strength 4.0. Pairs naturally with any limestone floor.
+  </Card>
+  <Card title="Stone Bench" icon="armchair">
+    `stone_bench` — `BenchBlock` with stone sound and strength 4.0. Use it alongside the stone table for an outdoor courtyard set.
+  </Card>
+</CardGroup>
+
+## Decorative glass windows
+
+Meadow adds two styles of leaded glass that complement limestone architecture. Both come in a full-block form and a thin-pane form via `WindowBlock`.
+
+<CardGroup cols={2}>
+  <Card title="Artisan Glass Window" icon="grid-2x2">
+    `artisan_glass_window` — Full-block glass window with a handcrafted leaded pattern. Behaves identically to vanilla glass regarding light and occlusion.
+  </Card>
+  <Card title="Artisan Glass Window Pane" icon="grid-2x2-plus">
+    `artisan_glass_window_pane` — Thin pane variant that connects to adjacent panes. Uses `WindowBlock`.
+  </Card>
+  <Card title="Ornate Glass Window" icon="sparkles">
+    `ornate_glass_window` — Full-block glass with a more elaborate decorative pattern, ideal for chapel or manor builds.
+  </Card>
+  <Card title="Ornate Glass Window Pane" icon="sparkles">
+    `ornate_glass_window_pane` — Thin pane form of the ornate window. Uses `WindowBlock`.
+  </Card>
+</CardGroup>
+
+<Note>
+All four glass blocks share their properties with `Blocks.GLASS` / `Blocks.GLASS_PANE` respectively, meaning they are equally fragile and produce the same drop behavior when broken without Silk Touch.
+</Note>

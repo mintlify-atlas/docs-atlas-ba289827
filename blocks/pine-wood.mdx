@@ -1,0 +1,144 @@
+---
+title: 'Pine Wood, Furniture, and Alpine Birch Blocks'
+description: 'Complete reference for all pine wood blocks, reclaimed pine variants, Alpine Birch logs, furniture pieces, windows, and fuel values added by the Meadow mod.'
+keywords: ['pine wood', 'reclaimed pine', 'alpine birch', 'pine furniture', 'pine planks', 'meadow mod']
+---
+
+The Meadow mod introduces a full pine wood set built around three distinct tree types: **Pine**, **Yellow Pine**, and **Alpine Birch**. Between them you get everything you need for a cozy alpine build — structural logs, planks and their reclaimed weathered variant, a complete furniture suite, and decorative windows with shutters.
+
+## Tree growers
+
+Three `TreeGrower` instances control how saplings generate full trees in the world.
+
+| Grower ID | Sapling block | Tree type |
+|---|---|---|
+| `pine_tree` | `pine_sapling` | Dense evergreen pine |
+| `yellow_pine_tree` | `yellow_pine_sapling` | Autumn-tinted pine |
+| `alpine_birch_tree` | `alpine_birch_sapling` | Slender birch with hanging leaves |
+
+<Note>
+Alpine Birch is the only tree in the set that produces `HangingLeavesBlock` foliage. Pine and Yellow Pine share spruce-style leaf blocks.
+</Note>
+
+## Wood and log blocks
+
+The pine set ships with all standard Minecraft wood form factors. All six log/wood variants are `RotatedPillarBlock` instances with a strength of 2.0 and wood sound.
+
+| Block | ID |
+|---|---|
+| Pine Log | `pine_log` |
+| Pine Wood | `pine_wood` |
+| Stripped Pine Log | `stripped_pine_log` |
+| Stripped Pine Wood | `stripped_pine_wood` |
+| Pine Beam | `pine_beam` |
+| Alpine Birch Log | `alpine_birch_log` |
+
+## Planks and structural blocks
+
+<CardGroup cols={2}>
+  <Card title="Pine Planks" icon="square">
+    Standard planks with strength 2.0 / 3.0. Used as the base for all pine stair, slab, door, fence, and furniture recipes.
+  </Card>
+  <Card title="Reclaimed Pine Planks" icon="square">
+    Identical stats to regular pine planks but with a weathered, worn texture. Use these anywhere you want a rustic aged look.
+  </Card>
+</CardGroup>
+
+### Full structural block list
+
+| Category | Pine variant | Reclaimed Pine variant |
+|---|---|---|
+| Stairs | `pine_stairs` | `reclaimed_pine_stairs` |
+| Slab | `pine_slab` | `reclaimed_pine_slab` |
+| Door | `pine_door` | `reclaimed_pine_door` |
+| Trapdoor | `pine_trapdoor` | `reclaimed_pine_trapdoor` |
+| Fence | `pine_fence` | — |
+| Fence Gate | `pine_fence_gate` | — |
+| Railing | `pine_railing` | — |
+| Pressure Plate | `pine_pressure_plate` | — |
+| Button | `pine_button` | — |
+
+### Signs
+
+Pine signs are registered as paired standing + wall blocks with a shared `SignItem`.
+
+| Type | Block IDs |
+|---|---|
+| Standing + wall sign | `pine_sign` / `pine_wall_sign` |
+| Hanging + wall hanging sign | `pine_hanging_sign` / `pine_wall_hanging_sign` |
+
+### Boats
+
+| Item | ID |
+|---|---|
+| Pine Boat | `pine_boat` |
+| Pine Chest Boat | `pine_chest_boat` |
+
+## Furniture
+
+All pine furniture shares the oak planks sound type and appearance family. Mix and match pieces for a complete alpine interior.
+
+<AccordionGroup>
+  <Accordion title="Seating and tables">
+    | Block | ID | Notes |
+    |---|---|---|
+    | Pine Chair | `pine_chair` | Sit-able `ChairBlock` |
+    | Pine Table | `pine_table` | `TableBlock`, no occlusion, strength 3.5 |
+    | Pine Bench | `pine_bench` | `BenchBlock` |
+    | Pine Sofa (7 variants) | `pine_sofa_rustic` … `pine_sofa_warped` | See color table below |
+  </Accordion>
+  <Accordion title="Storage">
+    | Block | ID | Notes |
+    |---|---|---|
+    | Pine Cabinet | `pine_cabinet` | Floor-standing, wooden trapdoor sounds |
+    | Pine Wall Cabinet | `pine_wall_cabinet` | Wall-mounted variant |
+    | Pine Dresser | `pine_dresser` | `DresserBlock` with wooden trapdoor sounds |
+    | Pine Wardrobe | `pine_wardrobe` | Tall `WardrobeBlock` |
+    | Pine Cheese Rack | `pine_cheese_rack` | `CheeseRackBlock`, no occlusion — stores cheese wheels |
+  </Accordion>
+</AccordionGroup>
+
+### Pine Sofa color variants
+
+The sofa shares its seven upholstery colors with the Felted Wool system. Each variant is a separate `SofaBlock`.
+
+| Variant | ID | Map color |
+|---|---|---|
+| Rustic | `pine_sofa_rustic` | Brown |
+| Linen | `pine_sofa_linen` | Gray |
+| Jacquard | `pine_sofa_jacquard` | Blue |
+| Plaid | `pine_sofa_plaid` | Gray |
+| Chambray | `pine_sofa_chambray` | Blue |
+| Tweed | `pine_sofa_tweed` | Black |
+| Warped | `pine_sofa_warped` | Cyan |
+
+## Windows and shutters
+
+<CardGroup cols={3}>
+  <Card title="Pine Window" icon="border-all">
+    Full-block glass-like window (`pine_window`). Behaves identically to vanilla glass.
+  </Card>
+  <Card title="Pine Window Pane" icon="border-none">
+    Thin pane variant (`pine_window_pane`). Uses `WindowBlock` and connects to adjacent panes.
+  </Card>
+  <Card title="Pine Shutter" icon="layout-sidebar">
+    Openable `ShutterBlock` (`pine_shutter`). Strength 1.0, wood sound. Place beside windows for a complete frame.
+  </Card>
+</CardGroup>
+
+## Fuel values
+
+You can use pine wood items as furnace fuel. Firewood provides the best burn time of any Meadow block.
+
+| Item(s) | Burn time |
+|---|---|
+| `pine_fence`, `pine_fence_gate`, `pine_planks`, `pine_log`, `pine_wood`, `stripped_pine_log`, `stripped_pine_wood` | 300 ticks |
+| `firewood` | 2800 ticks |
+
+<Tip>
+Stack firewood blocks before smelting large batches of ore — each block burns for 2800 ticks, nearly ten times longer than standard planks.
+</Tip>
+
+## Alpine Birch notes
+
+Alpine Birch logs (`alpine_birch_log`) use the same `RotatedPillarBlock` as the rest of the pine family, so they slot neatly into any structural design. The tree is unique in the set for one reason: its leaves use `HangingLeavesBlock`, which produces trailing decorative foliage underneath canopy blocks. Saplings for all three tree types (`pine_sapling`, `yellow_pine_sapling`, `alpine_birch_sapling`) are available as placeable items.

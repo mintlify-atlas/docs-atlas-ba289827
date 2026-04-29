@@ -1,0 +1,147 @@
+---
+title: "Cheese Form: Press Your First Cheese Wheel"
+description: "The Cheese Form is Meadow's core cheese-pressing block. Add a milk bucket and Rennet, wait 90 seconds, and collect a finished cheese wheel."
+keywords: ["cheese form", "cheese wheel", "rennet", "meadow", "cheese crafting", "milk bucket"]
+---
+
+The Cheese Form is a small wooden press that turns raw milk and Rennet into a finished cheese wheel. It holds two input slots and one output slot, processes a recipe over 1 800 ticks (90 seconds), and drips honey-colored particles while it works. Every cheese variety in Meadow starts here.
+
+## Crafting the Cheese Form
+
+You craft the Cheese Form at a standard Crafting Table using wooden slabs and sticks.
+
+```
+ _
+B_B
+___
+```
+
+| Symbol | Item |
+|--------|------|
+| `_` | Any wooden slab |
+| `B` | Stick |
+
+The recipe is shapeless with respect to wood type — any mix of wooden slabs works.
+
+## The cheese-making pipeline
+
+<Steps>
+  <Step title="Craft or find a Wooden Bucket">
+    Craft a **Wooden Bucket** from wooden planks. Unlike an iron bucket, the Wooden Bucket is stackable (up to 16) and is the required container for milking Meadow's animals.
+  </Step>
+  <Step title="Collect milk from an animal">
+    Right-click a cow variant or Water Buffalo while holding the Wooden Bucket. Each animal produces a milk type suited to a specific cheese:
+
+    | Animal | Milk bucket item |
+    |--------|-----------------|
+    | Cow (any vanilla cow) | `wooden_milk_bucket` (tag `c:milks`) |
+    | Sheep | `wooden_sheep_milk_bucket` |
+    | Grain-fed (Cooking Cauldron) | `wooden_grain_milk_bucket` |
+    | Water Buffalo | `wooden_buffalo_milk_bucket` |
+    | Goat | `wooden_goat_milk_bucket` |
+    | Warped Wooly Cow | `wooden_warped_milk_bucket` |
+    | Amethyst (Cooking Cauldron) | `wooden_amethyst_milk_bucket` |
+
+    <Note>
+      Grain milk and Amethyst milk are not milked directly from an animal. You brew them in the Cooking Cauldron. See [Cooking Cauldron](/cheese/cooking-cauldron) for those recipes.
+    </Note>
+  </Step>
+  <Step title="Craft Rennet">
+    Rennet is required for every cheese recipe. Brew it in the Cooking Cauldron with an egg, any salt (`c:salts`), and a Glass Bottle, using 25 units of water over 60 seconds. Each batch yields 2 Rennet. When consumed by the Cheese Form, the Glass Bottle is returned as a crafting remainder.
+  </Step>
+  <Step title="Place the Cheese Form and open its GUI">
+    Place the Cheese Form on any solid surface and right-click it to open the two-input, one-output interface.
+  </Step>
+  <Step title="Add the milk bucket and Rennet">
+    Place the filled milk bucket in one input slot and Rennet in the other. Slot order does not matter — the block entity checks both slots against the recipe in any order.
+  </Step>
+  <Step title="Wait for fermentation to complete">
+    The Cheese Form ticks 1 800 times (90 seconds at 20 TPS) while dripping honey-colored particles from the sides. The `WORKING` block state property becomes `true` during processing and `DONE` becomes `true` when the output is ready.
+  </Step>
+  <Step title="Collect the cheese wheel">
+    Open the GUI and take the finished cheese wheel from the output slot. The milk bucket returns an empty **Wooden Bucket** as a crafting remainder (registered on the item itself). The Glass Bottle from the Rennet is likewise returned to an input slot — or dropped into the world if no slot is free.
+  </Step>
+</Steps>
+
+## Cheese Form recipe format
+
+The `meadow:cheese` recipe type uses three fields:
+
+```json
+{
+  "type": "meadow:cheese",
+  "bucket": { "tag": "c:milks" },
+  "ingredient": { "item": "meadow:rennet" },
+  "result": { "id": "meadow:cheese_wheel", "count": 1 }
+}
+```
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `bucket` | Ingredient | The milk-bucket ingredient (item or tag). |
+| `ingredient` | Ingredient | The second input, always `meadow:rennet` in the base recipes. |
+| `result` | ItemStack | The cheese wheel item produced. |
+
+## All seven cheese-form recipes
+
+<CardGroup cols={2}>
+  <Card title="Cheese Wheel" icon="cheese">
+    **Bucket:** any `c:milks` tag (cow milk)  
+    **Ingredient:** Rennet  
+    **Result:** `meadow:cheese_wheel`
+  </Card>
+  <Card title="Sheep Cheese Wheel" icon="cheese">
+    **Bucket:** `wooden_sheep_milk_bucket`  
+    **Ingredient:** Rennet  
+    **Result:** `meadow:sheep_cheese_wheel`
+  </Card>
+  <Card title="Grain Cheese Wheel" icon="cheese">
+    **Bucket:** `wooden_grain_milk_bucket`  
+    **Ingredient:** Rennet  
+    **Result:** `meadow:grain_cheese_wheel`
+  </Card>
+  <Card title="Amethyst Cheese Wheel" icon="cheese">
+    **Bucket:** `wooden_amethyst_milk_bucket`  
+    **Ingredient:** Rennet  
+    **Result:** `meadow:amethyst_cheese_wheel`
+  </Card>
+  <Card title="Buffalo Cheese Wheel" icon="cheese">
+    **Bucket:** `wooden_buffalo_milk_bucket`  
+    **Ingredient:** Rennet  
+    **Result:** `meadow:buffalo_cheese_wheel`
+  </Card>
+  <Card title="Goat Cheese Wheel" icon="cheese">
+    **Bucket:** `wooden_goat_milk_bucket`  
+    **Ingredient:** Rennet  
+    **Result:** `meadow:goat_cheese_wheel`
+  </Card>
+  <Card title="Warped Cheese Wheel" icon="cheese">
+    **Bucket:** `wooden_warped_milk_bucket`  
+    **Ingredient:** Rennet  
+    **Result:** `meadow:warped_cheese_wheel`
+  </Card>
+</CardGroup>
+
+## Alpine Salt and Rennet
+
+Alpine Salt (`meadow:alpine_salt`) is the salt item native to Meadow. It satisfies the `c:salts` tag used in the Rennet recipe and other Cooking Cauldron recipes. You obtain it by:
+
+- Mining **Alpine Salt Ore** in the Meadow biome and smelting or blasting it.
+- Simmering **Limestone** in the Cooking Cauldron with 50 units of water (150 seconds) → 4 Alpine Salt.
+- Simmering **Calcite** in the Cooking Cauldron with 50 units of water (120 seconds) → 2 Alpine Salt.
+
+<Tip>
+  Any item in the `c:salts` tag works in place of Alpine Salt, so common salt items from other Let's Do mods are interchangeable here.
+</Tip>
+
+## Automation
+
+The Cheese Form exposes three hopper faces:
+
+| Face | Slot |
+|------|------|
+| Top | First input slot (milk bucket) |
+| Sides | Second input slot (Rennet) |
+| Bottom | Output slot |
+
+You can automate the full pipeline with hoppers: one feeds milk buckets from the top, one feeds Rennet from the side, and one pulls finished wheels from below.

@@ -1,0 +1,73 @@
+---
+title: 'Fur Armor: Durability, Rarity, and Custom 3D Models'
+description: 'Full reference for the four-piece fur armor set in Meadow: rarity, durability scaling factor 15, FUR_ARMOR material, custom 3D models, and how to craft it from felted wool.'
+keywords: ['fur armor', 'fur helmet', 'fur chestplate', 'fur leggings', 'fur boots', 'meadow mod', 'armor', 'felted wool']
+---
+
+The fur armor set is Meadow's signature wearable, crafted from felted wool and rendered with fully custom 3D models. It covers all four armor slots and uses the `FUR_ARMOR` material defined in `ArmorMaterialRegistry`, which gives it different protection and durability values from any vanilla armor tier.
+
+## How to obtain
+
+Craft fur armor at a crafting table using [felted wool](/blocks/felted-wool-and-beds) as the primary material. You need the [Felting Needle](/stations/felting-needle) to produce felted wool before you can craft any armor piece.
+
+<Note>
+As of version 1.4.8, fur armor has correct durability scaling and can no longer be stacked. Each piece occupies exactly one inventory slot.
+</Note>
+
+## Armor pieces
+
+| Piece | Item ID | Rarity | Armor slot |
+|---|---|---|---|
+| Fur Helmet | `fur_helmet` | **EPIC** | Head |
+| Fur Chestplate | `fur_chestplate` | RARE | Chest |
+| Fur Leggings | `fur_leggings` | RARE | Legs |
+| Fur Boots | `fur_boots` | RARE | Feet |
+
+The helmet's EPIC rarity gives it a distinct name colour in the tooltip compared to the three RARE pieces.
+
+## Durability
+
+All four pieces use the same durability formula as vanilla armor: `ArmorItem.Type.getDurability(factor)` where the factor is **15**. The result per slot is shown below.
+
+| Piece | Durability (factor 15) |
+|---|---|
+| Fur Helmet | `ArmorItem.Type.HELMET.getDurability(15)` |
+| Fur Chestplate | `ArmorItem.Type.CHESTPLATE.getDurability(15)` |
+| Fur Leggings | `ArmorItem.Type.LEGGINGS.getDurability(15)` |
+| Fur Boots | `ArmorItem.Type.BOOTS.getDurability(15)` |
+
+<Tip>
+A durability factor of 15 places fur armor durability between iron (factor 15 — same value, different material stats) and diamond (factor 33). Repair it on an anvil using felted wool to extend its life.
+</Tip>
+
+## Armor material
+
+All pieces share the `FUR_ARMOR` holder registered in `ArmorMaterialRegistry`. The material defines the protection values, toughness, knockback resistance, and equip sound for the entire set.
+
+## Custom 3D models
+
+Each armor piece uses a dedicated model class and a single shared texture.
+
+<AccordionGroup>
+  <Accordion title="Model classes">
+    | Piece | Model class |
+    |---|---|
+    | Fur Helmet | `FurHelmetModel` |
+    | Fur Chestplate | `FurChestplateModel` |
+    | Fur Leggings | `FurLeggingsModel` |
+    | Fur Boots | `FurBootsModel` |
+  </Accordion>
+  <Accordion title="Texture">
+    All four models read from a single armor texture:
+
+    ```
+    textures/models/armor/fur.png
+    ```
+
+    The texture is registered via `Meadow.identifier("textures/models/armor/fur.png")` and passed to each item constructor at registration time.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+The custom 3D models override the standard flat armor layer rendering, so the fur armor visually wraps around the player model with three-dimensional detail rather than appearing as a flat skin layer.
+</Note>

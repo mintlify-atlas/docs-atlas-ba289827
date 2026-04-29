@@ -1,0 +1,95 @@
+---
+title: "Fondue Pot: Melt Cheese Wheels and Serve Cheese Sticks"
+description: "The Fondue Pot is a heated iron pot that melts cheese wheels into shareable fondue. Dip bread to get Cheese Sticks, one slice at a time."
+keywords: ["fondue pot", "fondue", "cheese stick", "meadow", "cheese fondue", "fondue bubble"]
+---
+
+The Fondue Pot is a decorative iron pot designed for melting cheese and serving fondue at the table. When a heat source burns beneath it, the pot becomes active: drop in a cheese wheel or a few slices, then dip pieces of bread to pull out Cheese Sticks. The pot tracks a fill level from 0 to 3, produces custom bubble and smoke particles while heated, and plays a gentle boiling sound as the cheese simmers.
+
+## Crafting the Fondue Pot
+
+Craft the Fondue Pot at a Crafting Table with iron ingots and sticks:
+
+```
+  B
+IBI
+III
+```
+
+| Symbol | Item |
+|--------|------|
+| `I` | Iron Ingot |
+| `B` | Stick |
+
+## Heating the pot
+
+The Fondue Pot requires a block tagged `#meadow:allows_cooking` directly below it — the same tag used by the Cooking Cauldron. Campfires, fire, magma blocks, and the Cooking Frame all qualify. Without heat, the pot ignores all interactions.
+
+<Note>
+  The `isHeated()` check runs every time you interact with the pot and on every animation tick. If you remove the heat source mid-fondue, interactions immediately stop and the bubble particles disappear — but the fill level is preserved.
+</Note>
+
+## Filling the pot
+
+Once the pot is heated, you can add cheese in two ways:
+
+- **Add a cheese wheel** (any item in the `#meadow:cheese_wheels` tag) — right-click the pot to fill it to the maximum level of **3** in one step.
+- **Add individual cheese slices** (any item in the `#meadow:cheese` tag) — right-click to add 1 unit per slice, up to a maximum fill level of 3.
+
+The `FILL_AMOUNT` block state property tracks the current level as an integer from 0 to 3.
+
+## Dipping bread
+
+With the pot heated and filled, right-click while holding any bread item (any item in the `#meadow:bread` tag) to dip a piece. Each dip:
+
+1. Removes one unit from the pot's fill level.
+2. Adds a **Cheese Stick** (`meadow:cheese_stick`) to your inventory.
+3. Consumes one bread item from your hand.
+
+If your inventory is full, the Cheese Stick is dropped at your feet.
+
+<Tip>
+  Adding a full cheese wheel gives you three dips. A single wheel therefore converts into 3 Cheese Sticks — a compact way to turn a wheel into a portable snack.
+</Tip>
+
+## Cheese Stick nutrition
+
+| Item | Nutrition | Saturation modifier |
+|------|-----------|---------------------|
+| `cheese_stick` | 6 | 0.6 |
+
+The Cheese Stick is lighter than a plain cheese slice and best used as a quick snack while exploring.
+
+## Particles and sounds
+
+The Fondue Pot has a layered visual presentation when heated:
+
+| Condition | Particle / sound |
+|-----------|-----------------|
+| Heated, any fill level (10 % chance per tick) | `COOKING_POT_BOILING` sound |
+| Heated, any fill level (10 % chance per tick) | `CAMPFIRE_CRACKLE` sound |
+| Heated, empty pot (35 % chance per tick) | `SMOKE` particle above the pot |
+| Heated, with cheese (20 % chance per tick) | `SMOKE` particle above the pot |
+| Heated, fill ≥ 1 (28 % chance per tick) | `FONDUE_BUBBLE` custom particles at the cheese surface; count = fill level + 1 |
+| Heated, fill ≥ 1 (5 % chance per tick) | `COOKING_POT_BOILING` sound at 75 % volume |
+
+The `FondueBubble` particle rises slowly from the melted cheese surface. The surface Y position shifts downward by one pixel for each missing fill unit, so a half-full pot shows bubbles at a slightly lower level than a full one.
+
+## Decoration and presentation
+
+Beyond its functional role, the Fondue Pot works well as table centrepiece. It is a directional block — it faces the direction you are looking when you place it. The pot model includes two side handles and an open top that changes appearance based on fill level, making a filled, heated pot visually distinct from an empty or cold one.
+
+<CardGroup cols={2}>
+  <Card title="Cheese Stick" icon="utensils">
+    The only item the Fondue Pot directly produces. Nutrition 6, saturation 0.6. Dip one bread to get one Cheese Stick.
+  </Card>
+  <Card title="Cheese varieties" icon="cheese" href="/cheese/cheese-varieties">
+    Any cheese wheel or slice from all seven varieties can be melted in the Fondue Pot.
+  </Card>
+  <Card title="Cheese Form" icon="square" href="/cheese/cheese-form">
+    The Cheese Form presses wheels. Press first, then melt in the Fondue Pot.
+  </Card>
+  <Card title="Cooking Cauldron" icon="flame" href="/cheese/cooking-cauldron">
+    Use the Cauldron to brew Rennet and prepare specialty cheese dishes.
+  </Card>
+</CardGroup>
